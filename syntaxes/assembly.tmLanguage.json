@@ -1,37 +1,392 @@
 {
+  "$schema": "https://raw.githubusercontent.com/martinring/tmlanguage/master/tmlanguage.json",
+  "name": "Assembly",
   "scopeName": "source.assembly",
+  "fileTypes": [
+    "asm",
+    "nasm",
+    "s"
+  ],
   "patterns": [
     {
-      "match": "\\b(mov|movzx|movsx|lea|xchg|push|pop|pushf|popf|add|sub|mul|div|imul|idiv|inc|dec|neg|adc|sbb|and|or|xor|not|shl|shr|sal|sar|rol|ror|rcl|rcr|jmp|je|jne|jz|jnz|jg|jl|jge|jle|ja|jb|jae|jbe|jc|jnc|jo|jno|js|jns|loop|loope|loopne|call|ret|int|iret|syscall|sysenter|nop|hlt|cld|std|cli|sti|cmp|test|bsf|bsr|bt|bts|btr|btc|in|out|lock|rep|repe|repne|repz|repnz|cmpsb|cmpsw|cmpsd|scasb|scasw|scasd|lodsb|lodsw|lodsd|stosb|stosw|stosd|enter|leave|sete|setne|setz|setnz|setg|setl|setge|setle)\\b",
-      "name": "keyword.instruction.assembly"
+      "include": "#preprocessor"
     },
     {
-      "match": "\\b(eax|ebx|ecx|edx|esi|edi|ebp|esp|ax|bx|cx|dx|si|di|bp|sp|ah|al|bh|bl|ch|cl|dh|dl|rax|rbx|rcx|rdx|rsi|rdi|rbp|rsp|r8|r9|r10|r11|r12|r13|r14|r15|cr0|cr2|cr3|cr4|st0|st1|st2|st3|st4|st5|st6|st7|mm0|mm1|mm2|mm3|mm4|mm5|mm6|mm7|xmm0|xmm1|xmm2|xmm3|xmm4|xmm5|xmm6|xmm7)\\b",
-      "name": "variable.register.assembly"
+      "include": "#comments"
     },
     {
-      "match": "\\b(db|dw|dd|dq|dt|resb|resw|resd|resq|rest|section|segment|global|extern|proc|endp|macro|endm|struc|ends|align|use16|use32|use64|public|assume|include|equ|org|end|if|endif|ifdef|ifndef|ifn?def|else|repeat|while|break|continue)\\b",
-      "name": "storage.type.directive.assembly"
+      "include": "#strings"
     },
     {
-      "match": "^\\s*[A-Za-z0-9_.?$@][A-Za-z0-9_$.?@]*:",
-      "name": "entity.name.function.label.assembly"
+      "include": "#labels"
     },
     {
-      "match": ";.*$",
-      "name": "comment.line.assembly"
+      "include": "#directives"
     },
     {
-      "match": "\"[^\"]*\"",
-      "name": "string.assembly"
+      "include": "#branch-targets"
     },
     {
-      "match": "'[^']*'",
-      "name": "string.assembly"
+      "include": "#instructions"
     },
     {
-      "match": "\\b(0x[0-9A-Fa-f]+|\\$[0-9A-Fa-f]+|[0-9A-Fa-f]+h|[0-9]+d|0[0-7]+|[0-7]+[oOqQ]|0b[01]+|[01]+b|[0-9]+|[0-9]+d)\\b",
-      "name": "constant.numeric.assembly"
+      "include": "#registers"
+    },
+    {
+      "include": "#size-specifiers"
+    },
+    {
+      "include": "#numbers"
+    },
+    {
+      "include": "#symbol-suffixes"
+    },
+    {
+      "include": "#operators"
+    },
+    {
+      "include": "#punctuation"
+    },
+    {
+      "include": "#identifiers"
     }
-  ]
+  ],
+  "repository": {
+    "comments": {
+      "patterns": [
+        {
+          "comment": "ARM-style immediates such as #1 are not comments",
+          "match": "#(?=-?[0-9$])",
+          "name": "keyword.operator.immediate.assembly"
+        },
+        {
+          "match": ";.*$",
+          "name": "comment.line.assembly"
+        },
+        {
+          "match": "#.*$",
+          "name": "comment.line.number-sign.assembly"
+        },
+        {
+          "match": "//.*$",
+          "name": "comment.line.double-slash.assembly"
+        },
+        {
+          "match": "@(?![A-Za-z_.])\\s.*$",
+          "name": "comment.line.at-sign.assembly"
+        },
+        {
+          "name": "comment.block.assembly",
+          "begin": "/\\*",
+          "end": "\\*/"
+        }
+      ]
+    },
+    "preprocessor": {
+      "patterns": [
+        {
+          "comment": "NASM preprocessor",
+          "match": "^\\s*(%)(define|xdefine|idefine|undef|assign|xassign|strlen|substr|deftok|macro|imacro|endmacro|endm|rotate|rep|endrep|exitrep|include|pathsearch|depend|use|push|pop|repl|arg|local|stacksize|if|ifn|ifdef|ifndef|ifmacro|ifctx|ifidn|ifidni|ifid|ifnum|ifstr|ifempty|iftoken|elif|elifdef|elifndef|elifidn|else|endif|error|warning|fatal|line|clear|unmacro|defstr|final)\\b",
+          "captures": {
+            "1": {
+              "name": "keyword.control.preprocessor.assembly"
+            },
+            "2": {
+              "name": "keyword.control.preprocessor.assembly"
+            }
+          }
+        },
+        {
+          "comment": "NASM macro parameters and macro-local labels",
+          "match": "%%[A-Za-z_.?$][A-Za-z0-9_.?$]*|%[+-]?[0-9]+|%\\{[^}]*\\}|%\\$+[A-Za-z_][A-Za-z0-9_]*",
+          "name": "variable.parameter.preprocessor.assembly"
+        },
+        {
+          "comment": "C preprocessor (used by .S files)",
+          "match": "^\\s*(#)\\s*(define|undef|include|include_next|if|ifdef|ifndef|elif|else|endif|error|warning|pragma|line)\\b",
+          "captures": {
+            "1": {
+              "name": "keyword.control.preprocessor.assembly"
+            },
+            "2": {
+              "name": "keyword.control.preprocessor.assembly"
+            }
+          }
+        }
+      ]
+    },
+    "strings": {
+      "patterns": [
+        {
+          "name": "string.quoted.double.assembly",
+          "begin": "\"",
+          "end": "\"|(?=$)",
+          "patterns": [
+            {
+              "include": "#string-escapes"
+            }
+          ]
+        },
+        {
+          "name": "string.quoted.single.assembly",
+          "begin": "'",
+          "end": "'|(?=$)",
+          "patterns": [
+            {
+              "include": "#string-escapes"
+            }
+          ]
+        },
+        {
+          "comment": "NASM backquoted strings honour escapes",
+          "name": "string.quoted.backtick.assembly",
+          "begin": "`",
+          "end": "`|(?=$)",
+          "patterns": [
+            {
+              "include": "#string-escapes"
+            }
+          ]
+        }
+      ]
+    },
+    "string-escapes": {
+      "match": "\\\\(x[0-9A-Fa-f]{1,2}|u[0-9A-Fa-f]{4}|[0-7]{1,3}|[abefnrtv\\\\'\"`?0])",
+      "name": "constant.character.escape.assembly"
+    },
+    "labels": {
+      "patterns": [
+        {
+          "comment": "label definition, including GAS local labels (.L0, 1:)",
+          "match": "^\\s*([A-Za-z0-9_.?$@][A-Za-z0-9_.?$@]*)\\s*(::?)",
+          "captures": {
+            "1": {
+              "name": "entity.name.function.label.assembly"
+            },
+            "2": {
+              "name": "punctuation.separator.label.assembly"
+            }
+          }
+        },
+        {
+          "comment": "MASM/NASM label in front of a data or block directive",
+          "match": "^\\s*([A-Za-z_.?$@][A-Za-z0-9_.?$@]*)(?=\\s+(?:d[bwdqto]|res[bwdqt]|equ|times|proc|endp|macro|endm|struc|ends|union|record|label|=)\\b)",
+          "name": "entity.name.function.label.assembly"
+        }
+      ]
+    },
+    "directives": {
+      "patterns": [
+        {
+          "comment": "GAS dot-directives at the start of a statement",
+          "match": "^\\s*\\.[A-Za-z_][A-Za-z0-9_.]*",
+          "name": "storage.type.directive.assembly"
+        },
+        {
+          "comment": "section names used as operands, e.g. `section .data`",
+          "match": "(?<=[\\s,])\\.(?i:text|data|bss|rodata|rdata|idata|edata|tdata|tbss|comment|note|debug|stab|init|fini|init_array|fini_array|preinit_array|got|plt|plt\\.sec|eh_frame|gcc_except_table|drectve|CRT\\$[A-Za-z0-9_]+)\\b",
+          "name": "storage.type.directive.assembly"
+        },
+        {
+          "match": "\\b(?i:d[bwdqto]|res[bwdqt]|equ|times|incbin|section|segment|group|absolute|global|globl|extern|export|import|common|static|proc|endp|macro|endm|struc|endstruc|istruc|at|iend|union|ends|record|label|align|alignb|sectalign|balign|p2align|use16|use32|use64|bits|default|cpu|float|org|end|assume|include|includelib|title|subtitle|comment|even|if|elseif|endif|ifdef|ifndef|ifidn|ifdif|repeat|irp|while|endw|exitm|purge|textequ|typedef|option)\\b",
+          "name": "storage.type.directive.assembly"
+        },
+        {
+          "comment": "ELF symbol/section attributes: @function, @progbits, #alloc",
+          "match": "[@#%](function|object|notype|tls_object|gnu_indirect_function|progbits|nobits|note|init_array|fini_array|preinit_array)\\b",
+          "name": "support.type.attribute.assembly"
+        }
+      ]
+    },
+    "branch-targets": {
+      "comment": "the operand of a branch or call is a symbol, not a plain word",
+      "match": "(?i)\\b(call|jmp|je|jne|jz|jnz|jg|jge|jl|jle|ja|jae|jb|jbe|jc|jnc|jo|jno|js|jns|jp|jnp|jpe|jpo|jcxz|jecxz|jrcxz|loop|loope|loopne|loopz|loopnz|bl|blx|bx|b|beq|bne|bgt|blt|bge|ble)\\s+(\\*?%?[A-Za-z_.?$][A-Za-z0-9_.?$]*)",
+      "captures": {
+        "1": {
+          "name": "keyword.instruction.assembly"
+        },
+        "2": {
+          "name": "entity.name.function.assembly"
+        }
+      }
+    },
+    "instructions": {
+      "patterns": [
+        {
+          "comment": "prefixes",
+          "match": "\\b(?i:lock|rep|repe|repz|repne|repnz|bnd|notrack|data16|addr32|rex|vex|evex)\\b",
+          "name": "keyword.instruction.prefix.assembly"
+        },
+        {
+          "comment": "x86 / x86-64 integer, system and string instructions (AT&T size suffixes allowed)",
+          "match": "\\b(?i:(?:mov|movabs|movzx|movsx|movsxd|movbe|movnti|lea|xchg|xadd|cmpxchg|cmpxchg8b|cmpxchg16b|bswap|push|pusha|pushad|pushf|pushfd|pushfq|pop|popa|popad|popf|popfd|popfq|add|adc|sub|sbb|mul|imul|div|idiv|inc|dec|neg|not|and|or|xor|test|cmp|shl|sal|shr|sar|shld|shrd|rol|ror|rcl|rcr|bt|bts|btr|btc|bsf|bsr|popcnt|lzcnt|tzcnt|andn|bextr|blsi|blsr|bzhi|pdep|pext|mulx|rorx|sarx|shlx|shrx|cbw|cwde|cdqe|cwd|cdq|cqo|movs|movsb|movsw|movsd|movsq|cmps|cmpsb|cmpsw|cmpsd|cmpsq|scas|scasb|scasw|scasd|scasq|lods|lodsb|lodsw|lodsd|lodsq|stos|stosb|stosw|stosd|stosq|ins|insb|insw|insd|outs|outsb|outsw|outsd|in|out|call|ret|retf|retq|iret|iretd|iretq|enter|leave|int|int1|int3|into|syscall|sysret|sysenter|sysexit|nop|hlt|ud0|ud1|ud2|pause|endbr32|endbr64|cpuid|rdtsc|rdtscp|rdpmc|rdrand|rdseed|xgetbv|xsetbv|clc|stc|cmc|cld|std|cli|sti|lahf|sahf|salc|clflush|clflushopt|clwb|prefetch|prefetchnta|prefetcht0|prefetcht1|prefetcht2|mfence|lfence|sfence|xacquire|xrelease|lgdt|sgdt|lidt|sidt|lldt|sldt|ltr|str|lmsw|smsw|clts|invd|wbinvd|invlpg|invpcid|arpl|lar|lsl|verr|verw|bound|xlat|xlatb|rdmsr|wrmsr|swapgs|monitor|mwait|vmcall|vmlaunch|vmresume|vmxoff|vmxon)(?:[bwlqt])?)\\b",
+          "name": "keyword.instruction.assembly"
+        },
+        {
+          "comment": "conditional moves and set/cc",
+          "match": "\\b(?i:(?:cmov|set|j)(?:a|ae|b|be|c|e|g|ge|l|le|na|nae|nb|nbe|nc|ne|ng|nge|nl|nle|no|np|ns|nz|o|p|pe|po|s|z))\\b",
+          "name": "keyword.instruction.assembly"
+        },
+        {
+          "comment": "x87 floating point",
+          "match": "\\b(?i:f(?:ld|st|stp|add|addp|sub|subp|subr|subrp|mul|mulp|div|divp|divr|divrp|com|comp|compp|ucom|ucomp|ucompp|comi|comip|ucomi|ucomip|chs|abs|sqrt|scale|prem|prem1|rndint|xtract|sin|cos|sincos|ptan|patan|yl2x|yl2xp1|2xm1|xch|free|incstp|decstp|init|ninit|clex|nclex|save|nsave|rstor|stcw|nstcw|ldcw|stsw|nstsw|stenv|nstenv|ldenv|nop|ld1|ldl2t|ldl2e|ldpi|ldlg2|ldln2|ldz|ild|ist|istp|isttp|bld|bstp|tst|cmovb|cmove|cmovbe|cmovu|cmovnb|cmovne|cmovnbe|cmovnu))\\b",
+          "name": "keyword.instruction.assembly"
+        },
+        {
+          "comment": "SSE/AVX data movement",
+          "match": "\\b(?i:v?mov[au]?(?:ps|pd|ss|sd|dqa|dqu|dqa32|dqa64|dqu8|dqu16|dqu32|dqu64|dq2q|q2dq|d|q|ntdq|ntdqa|ntps|ntpd|nti|hps|hpd|lps|lpd|mskps|mskpd|ddup|shdup|sldup))\\b",
+          "name": "keyword.instruction.assembly"
+        },
+        {
+          "comment": "SSE/AVX arithmetic and logic (ps/pd/ss/sd forms)",
+          "match": "\\b(?i:v?(?:add|sub|mul|div|min|max|sqrt|rcp|rsqrt|round|and|andn|or|xor|cmp|comis|ucomis|haddp|hsubp|addsub|dpp|blend|blendv|unpckh|unpckl|shuf)(?:ps|pd|ss|sd))\\b",
+          "name": "keyword.instruction.assembly"
+        },
+        {
+          "comment": "SSE/AVX conversions",
+          "match": "\\b(?i:v?cvt(?:t?(?:si2ss|si2sd|ss2si|sd2si|ps2pd|pd2ps|ss2sd|sd2ss|dq2ps|ps2dq|dq2pd|pd2dq|pi2ps|ps2pi|pd2pi|pi2pd|ph2ps|ps2ph|udq2ps|ps2udq|qq2pd|pd2qq)))\\b",
+          "name": "keyword.instruction.assembly"
+        },
+        {
+          "comment": "packed integer (MMX/SSE/AVX) instructions",
+          "match": "\\b(?i:v?p(?:add|sub|mul|madd|avg|min|max|cmpeq|cmpgt|and|andn|or|xor|sll|srl|sra|sad|shuf|unpck|ack|abs|sign|align|blend|test|extr|insr|movm|movz|movs|cl|broadcast|hadd|hsub)[a-z0-9]*)\\b",
+          "name": "keyword.instruction.assembly"
+        },
+        {
+          "comment": "other SSE/AVX/crypto instructions",
+          "match": "\\b(?i:v?(?:extract(?:ps|f128|i128|f32x4|f64x2|i32x4|i64x2)|insert(?:ps|f128|i128)|broadcast(?:ss|sd|f128|i128)|perm(?:ilps|ilpd|2f128|2i128|q|pd|ps|d|w|b)|maskmov(?:dqu|q)|ldmxcsr|stmxcsr|emms|femms|lddqu|pclmulqdq|aes(?:enc|enclast|dec|declast|imc|keygenassist)|sha(?:1rnds4|1nexte|1msg1|1msg2|256rnds2|256msg1|256msg2)|crc32|zeroupper|zeroall|fmadd(?:132|213|231)?(?:ps|pd|ss|sd)|fmsub(?:132|213|231)?(?:ps|pd|ss|sd)|fnmadd(?:132|213|231)?(?:ps|pd|ss|sd)|fnmsub(?:132|213|231)?(?:ps|pd|ss|sd)))\\b",
+          "name": "keyword.instruction.assembly"
+        },
+        {
+          "comment": "ARM / AArch64 mnemonics",
+          "match": "(?<![\\w.$@])(?i:(?:ldr|ldrb|ldrh|ldrsb|ldrsh|ldrsw|ldp|ldur|ldxr|ldaxr|str|strb|strh|stp|stur|stxr|stlxr|adr|adrp|mvn|movk|movn|movz|orr|eor|bic|orn|ands|adds|subs|adcs|sbcs|rsb|mla|mls|madd|msub|smull|umull|smulh|umulh|sdiv|udiv|lsl|lsr|asr|ror|rbit|rev|rev16|rev32|clz|cls|sxtb|sxth|sxtw|uxtb|uxth|ccmp|ccmn|csel|csinc|csinv|csneg|cset|csetm|cinc|cinv|cneg|tst|teq|svc|hvc|smc|brk|hlt|wfi|wfe|sev|sevl|yield|isb|dsb|dmb|mrs|msr|eret|blr|braa|ret|cbz|cbnz|tbz|tbnz|fmov|fadd|fsub|fmul|fdiv|fabs|fneg|fsqrt|fcmp|fccmp|fcsel|fcvt|fcvtzs|fcvtzu|scvtf|ucvtf|frinta|frintm|frintn|frintp|frintz|fmadd|fmsub|fnmadd|fnmsub|ld1|ld2|ld3|ld4|st1|st2|st3|st4|dup|ins|umov|smov|tbl|tbx|zip1|zip2|uzp1|uzp2|trn1|trn2)(?:\\.[0-9a-z]+)?)\\b",
+          "name": "keyword.instruction.assembly"
+        }
+      ]
+    },
+    "registers": {
+      "patterns": [
+        {
+          "comment": "x86 general, segment, control, debug, FPU, MMX, SSE/AVX-512 and mask registers (optional AT&T % prefix)",
+          "match": "(%)?\\b(?i:r[abcd]x|r[sd]i|r[bs]p|rip|rflags|e[abcd]x|e[sd]i|e[bs]p|eip|eflags|[abcd]x|[sd]i|[bs]pl?|[sd]il|ip|[abcd][hl]|r(?:8|9|1[0-5])[dwb]?|[cdefgs]s|cr[0-8]|dr[0-7]|tr[3-7]|st\\([0-7]\\)|st[0-7]|mm[0-7]|[xyz]mm(?:3[01]|[12][0-9]|[0-9])|k[0-7]|msw|gdtr|idtr|ldtr|tr)\\b",
+          "captures": {
+            "0": {
+              "name": "variable.register.assembly"
+            }
+          }
+        },
+        {
+          "comment": "AArch64 / ARM registers",
+          "match": "(%)?\\b(?i:[xwbhsdqv](?:3[01]|[12][0-9]|[0-9])|[xw]zr|sp|lr|pc|fp|ip[01]?|sl|sb|r(?:1[0-5]|[0-9])|a[1-4]|v[1-8]|apsr|cpsr|spsr|fpsr|fpcr|elr_el[0-3]|spsr_el[0-3]|sp_el[0-3]|nzcv|daif|tpidr_el[0-3])\\b",
+          "name": "variable.register.assembly"
+        }
+      ]
+    },
+    "size-specifiers": {
+      "match": "\\b(?i:byte|word|dword|qword|tword|oword|yword|zword|fword|tbyte|real4|real8|real10|ptr|offset|short|near|far|rel|abs|wrt|seg|strict|nosplit|lo12|lo|hi|page|pageoff|got|gotpcrel|plt|tlsgd|tlsld|dtprel|tprel)\\b",
+      "name": "storage.modifier.size.assembly"
+    },
+    "numbers": {
+      "patterns": [
+        {
+          "match": "\\$?\\b0[xXhH][0-9A-Fa-f_]+\\b",
+          "name": "constant.numeric.hex.assembly"
+        },
+        {
+          "match": "\\$[0-9][0-9A-Fa-f_]*\\b",
+          "name": "constant.numeric.assembly"
+        },
+        {
+          "match": "\\b0[bByY][01_]+\\b",
+          "name": "constant.numeric.binary.assembly"
+        },
+        {
+          "match": "\\b0[oOqQ][0-7_]+\\b",
+          "name": "constant.numeric.octal.assembly"
+        },
+        {
+          "match": "\\b0[dDtT][0-9_]+\\b",
+          "name": "constant.numeric.assembly"
+        },
+        {
+          "match": "\\b[0-9][0-9A-Fa-f_]*[hH]\\b",
+          "name": "constant.numeric.hex.assembly"
+        },
+        {
+          "match": "\\b[01][01_]*[bByY]\\b",
+          "name": "constant.numeric.binary.assembly"
+        },
+        {
+          "match": "\\b[0-7][0-7_]*[oOqQ]\\b",
+          "name": "constant.numeric.octal.assembly"
+        },
+        {
+          "match": "\\b[0-9][0-9_]*\\.[0-9_]*(?:[eE][+-]?[0-9_]+)?\\b",
+          "name": "constant.numeric.float.assembly"
+        },
+        {
+          "match": "\\b[0-9][0-9_]*(?:[eE][+-]?[0-9_]+)?[dD]?\\b",
+          "name": "constant.numeric.assembly"
+        }
+      ]
+    },
+    "symbol-suffixes": {
+      "patterns": [
+        {
+          "comment": "known relocation suffixes such as printf@PLT or msg@PAGE",
+          "match": "(@)(?i:plt|got|gotpcrel|gotoff|gottpoff|tlsgd|tlsld|dtpoff|tpoff|indntpoff|abs8|pltoff|size|local|page|pageoff|gotpage|gotpageoff|tlvppage|tlvppageoff|lower16|upper16)\\b",
+          "name": "support.type.relocation.assembly"
+        },
+        {
+          "comment": "any other suffix attached to a symbol",
+          "match": "(?<=[A-Za-z0-9_.?$])@[A-Za-z_][A-Za-z0-9_]*",
+          "name": "support.type.relocation.assembly"
+        }
+      ]
+    },
+    "operators": {
+      "patterns": [
+        {
+          "match": "\\$\\$|\\$(?![A-Za-z0-9_])",
+          "name": "keyword.operator.assembly"
+        },
+        {
+          "match": "<<|>>|&&|\\|\\||[-+*/%|&^~!=<>]",
+          "name": "keyword.operator.assembly"
+        },
+        {
+          "match": "\\b(?i:mod|shl|shr|and|or|xor|not|eq|ne|lt|le|gt|ge|dup|this)\\b",
+          "name": "keyword.operator.word.assembly"
+        }
+      ]
+    },
+    "punctuation": {
+      "patterns": [
+        {
+          "match": "[\\[\\]]",
+          "name": "punctuation.section.brackets.assembly"
+        },
+        {
+          "match": "[()]",
+          "name": "punctuation.section.parens.assembly"
+        },
+        {
+          "match": "[{}]",
+          "name": "punctuation.section.braces.assembly"
+        },
+        {
+          "match": ",",
+          "name": "punctuation.separator.comma.assembly"
+        },
+        {
+          "match": ":",
+          "name": "punctuation.separator.colon.assembly"
+        }
+      ]
+    },
+    "identifiers": {
+      "match": "[A-Za-z_.?$][A-Za-z0-9_.?$]*",
+      "name": "variable.other.assembly"
+    }
+  }
 }

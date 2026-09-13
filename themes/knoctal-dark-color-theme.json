@@ -439,19 +439,40 @@
 
     // assembly
     {
-      "scope": "keyword.instruction.assembly",
+      "scope": ["keyword.instruction", "keyword.instruction.prefix.assembly"],
       "settings": { "foreground": "#ffcc00" }
     },
     {
-      "scope": "comment.line.assembly",
+      "scope": [
+        "comment.line.assembly",
+        "comment.line.number-sign.assembly",
+        "comment.line.double-slash.assembly",
+        "comment.line.at-sign.assembly",
+        "comment.block.assembly"
+      ],
       "settings": { "foreground": "#898989" }
     },
     {
-      "scope": "string.assembly",
+      "scope": [
+        "string.assembly",
+        "string.quoted.double.assembly",
+        "string.quoted.single.assembly",
+        "string.quoted.backtick.assembly"
+      ],
       "settings": { "foreground": "#d78787" }
     },
     {
-      "scope": "constant.numeric.assembly",
+      "scope": "constant.character.escape.assembly",
+      "settings": { "foreground": "#FFC000" }
+    },
+    {
+      "scope": [
+        "constant.numeric.assembly",
+        "constant.numeric.hex.assembly",
+        "constant.numeric.binary.assembly",
+        "constant.numeric.octal.assembly",
+        "constant.numeric.float.assembly"
+      ],
       "settings": { "foreground": "#a4c1ff" }
     },
     {
@@ -459,12 +480,41 @@
       "settings": { "foreground": "#ec647d" }
     },
     {
-      "scope": "storage.type.directive.assembly",
+      "scope": ["storage.type.directive.assembly", "keyword.control.preprocessor.assembly"],
       "settings": { "foreground": "#ec647d", "fontStyle": "italic" }
     },
     {
-      "scope": "entity.name.function.label.assembly",
+      "scope": "storage.modifier.size.assembly",
+      "settings": { "foreground": "#b38cce" }
+    },
+    {
+      "scope": ["support.type.attribute.assembly", "support.type.relocation.assembly"],
+      "settings": { "foreground": "#FFC000" }
+    },
+    {
+      "scope": ["entity.name.function.label.assembly", "entity.name.function.assembly"],
       "settings": { "foreground": "#a494ea" }
+    },
+    {
+      "scope": "variable.parameter.preprocessor.assembly",
+      "settings": { "foreground": "#ffb383", "fontStyle": "italic" }
+    },
+
+    // gdscript
+    {
+      "name": "GDScript String Prefixes",
+      "scope": "storage.type.string.gdscript",
+      "settings": { "foreground": "#d78787" }
+    },
+    {
+      "name": "GDScript Character Escapes",
+      "scope": "constant.character.escape.gdscript",
+      "settings": { "foreground": "#FFC000" }
+    },
+    {
+      "name": "GDScript Doc Comments",
+      "scope": "comment.line.documentation.gdscript",
+      "settings": { "foreground": "#8b8f99", "fontStyle": "italic" }
     },
 
     {

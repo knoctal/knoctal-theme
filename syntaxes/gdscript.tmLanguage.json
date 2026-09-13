@@ -1,154 +1,523 @@
 {
+  "$schema": "https://raw.githubusercontent.com/martinring/tmlanguage/master/tmlanguage.json",
+  "name": "GDScript",
   "scopeName": "source.gdscript",
+  "fileTypes": [
+    "gd"
+  ],
   "patterns": [
     {
-      "match": "#[^\\n]*$",
-      "name": "comment.line.number-sign.gdscript"
+      "include": "#comments"
     },
     {
-      "begin": "\"\"\"",
-      "end": "\"\"\"",
-      "name": "string.quoted.triple.gdscript"
+      "include": "#strings"
     },
     {
-      "begin": "'''",
-      "end": "'''",
-      "name": "string.quoted.triple.gdscript"
+      "include": "#node-paths"
     },
     {
-      "begin": "\"",
-      "end": "\"",
-      "name": "string.quoted.double.gdscript",
+      "include": "#annotations"
+    },
+    {
+      "include": "#declarations"
+    },
+    {
+      "include": "#keywords"
+    },
+    {
+      "include": "#constants"
+    },
+    {
+      "include": "#builtin-types"
+    },
+    {
+      "include": "#builtin-functions"
+    },
+    {
+      "include": "#member-access"
+    },
+    {
+      "include": "#function-call"
+    },
+    {
+      "include": "#numbers"
+    },
+    {
+      "include": "#screaming-constants"
+    },
+    {
+      "include": "#types"
+    },
+    {
+      "include": "#assignment-targets"
+    },
+    {
+      "include": "#operators"
+    },
+    {
+      "include": "#punctuation"
+    },
+    {
+      "include": "#variables"
+    }
+  ],
+  "repository": {
+    "comments": {
       "patterns": [
         {
-          "match": "\\\\.",
-          "name": "constant.character.escape.gdscript"
+          "match": "##[^\\n]*",
+          "name": "comment.line.documentation.gdscript"
+        },
+        {
+          "match": "#[^\\n]*",
+          "name": "comment.line.number-sign.gdscript"
         }
       ]
     },
-    {
-      "begin": "'",
-      "end": "'",
-      "name": "string.quoted.single.gdscript",
+    "strings": {
       "patterns": [
         {
-          "match": "\\\\.",
-          "name": "constant.character.escape.gdscript"
+          "comment": "raw string: backslashes are literal",
+          "name": "string.quoted.raw.gdscript",
+          "begin": "(r)\"\"\"",
+          "beginCaptures": {
+            "1": {
+              "name": "storage.type.string.gdscript"
+            }
+          },
+          "end": "\"\"\"",
+          "patterns": [
+            {
+              "include": "#string-placeholders"
+            }
+          ]
+        },
+        {
+          "comment": "raw string: backslashes are literal",
+          "name": "string.quoted.raw.gdscript",
+          "begin": "(r)'''",
+          "beginCaptures": {
+            "1": {
+              "name": "storage.type.string.gdscript"
+            }
+          },
+          "end": "'''",
+          "patterns": [
+            {
+              "include": "#string-placeholders"
+            }
+          ]
+        },
+        {
+          "comment": "raw string: backslashes are literal",
+          "name": "string.quoted.raw.gdscript",
+          "begin": "(r)\"",
+          "beginCaptures": {
+            "1": {
+              "name": "storage.type.string.gdscript"
+            }
+          },
+          "end": "\"|(?=$)",
+          "patterns": [
+            {
+              "include": "#string-placeholders"
+            }
+          ]
+        },
+        {
+          "comment": "raw string: backslashes are literal",
+          "name": "string.quoted.raw.gdscript",
+          "begin": "(r)'",
+          "beginCaptures": {
+            "1": {
+              "name": "storage.type.string.gdscript"
+            }
+          },
+          "end": "'|(?=$)",
+          "patterns": [
+            {
+              "include": "#string-placeholders"
+            }
+          ]
+        },
+        {
+          "name": "string.quoted.triple.gdscript",
+          "begin": "\"\"\"",
+          "beginCaptures": {
+            "1": {
+              "name": "storage.type.string.gdscript"
+            }
+          },
+          "end": "\"\"\"",
+          "patterns": [
+            {
+              "include": "#string-guts"
+            }
+          ]
+        },
+        {
+          "name": "string.quoted.triple.gdscript",
+          "begin": "'''",
+          "beginCaptures": {
+            "1": {
+              "name": "storage.type.string.gdscript"
+            }
+          },
+          "end": "'''",
+          "patterns": [
+            {
+              "include": "#string-guts"
+            }
+          ]
+        },
+        {
+          "comment": "StringName &\"foo\" and NodePath ^\"foo\"",
+          "name": "string.quoted.double.gdscript",
+          "begin": "([&^])?\"",
+          "beginCaptures": {
+            "1": {
+              "name": "storage.type.string.gdscript"
+            }
+          },
+          "end": "\"|(?=$)",
+          "patterns": [
+            {
+              "include": "#string-guts"
+            }
+          ]
+        },
+        {
+          "name": "string.quoted.single.gdscript",
+          "begin": "([&^])?'",
+          "beginCaptures": {
+            "1": {
+              "name": "storage.type.string.gdscript"
+            }
+          },
+          "end": "'|(?=$)",
+          "patterns": [
+            {
+              "include": "#string-guts"
+            }
+          ]
         }
       ]
     },
-    {
-      "match": "\\$\"(?:\\\\.|[^\"\\\\])*\"",
-      "name": "support.function.nodepath.gdscript"
+    "string-guts": {
+      "patterns": [
+        {
+          "match": "\\\\(u[0-9A-Fa-f]{4}|U[0-9A-Fa-f]{6}|x[0-9A-Fa-f]{2}|[abfnrtv0'\"\\\\]|\\n)",
+          "name": "constant.character.escape.gdscript"
+        },
+        {
+          "comment": "printf-style placeholders used with the % operator",
+          "match": "%(?:[-+ 0#]*[0-9*]*(?:\\.[0-9*]+)?[sdfxXoc%]|\\([A-Za-z_][A-Za-z0-9_]*\\)[sdfxXoc])",
+          "name": "constant.other.placeholder.gdscript"
+        }
+      ]
     },
-    {
-      "match": "\\$'(?:\\\\.|[^'\\\\])*'",
-      "name": "support.function.nodepath.gdscript"
+    "node-paths": {
+      "patterns": [
+        {
+          "match": "\\$\"(?:\\\\.|[^\"\\\\])*\"",
+          "name": "support.function.nodepath.gdscript"
+        },
+        {
+          "match": "\\$'(?:\\\\.|[^'\\\\])*'",
+          "name": "support.function.nodepath.gdscript"
+        },
+        {
+          "match": "\\$(?:%|\\.{1,2}|/)*[A-Za-z_][A-Za-z0-9_/%.]*",
+          "name": "support.function.nodepath.gdscript"
+        },
+        {
+          "comment": "scene-unique node names: %HealthBar",
+          "match": "%[A-Za-z_][A-Za-z0-9_/]*",
+          "name": "support.function.nodepath.gdscript"
+        }
+      ]
     },
-    {
-      "match": "\\$(?:\\.|\\/)?[A-Za-z_][A-Za-z0-9_\\/]*",
-      "name": "support.function.nodepath.gdscript"
-    },
-    {
+    "annotations": {
       "match": "@[A-Za-z_][A-Za-z0-9_]*",
       "name": "storage.type.annotation.gdscript"
     },
-    {
-      "match": "\\b(class_name)\\s+([A-Za-z_][A-Za-z0-9_]*)",
-      "captures": {
-        "1": {
+    "declarations": {
+      "patterns": [
+        {
+          "match": "\\b(class_name)\\s+([A-Za-z_][A-Za-z0-9_]*)",
+          "captures": {
+            "1": {
+              "name": "keyword.control.gdscript"
+            },
+            "2": {
+              "name": "entity.name.type.class.gdscript"
+            }
+          }
+        },
+        {
+          "match": "\\b(extends)\\s+([A-Za-z_][A-Za-z0-9_]*)",
+          "captures": {
+            "1": {
+              "name": "keyword.control.gdscript"
+            },
+            "2": {
+              "name": "entity.other.inherited-class.gdscript"
+            }
+          }
+        },
+        {
+          "match": "\\b(class)\\s+([A-Za-z_][A-Za-z0-9_]*)",
+          "captures": {
+            "1": {
+              "name": "keyword.control.gdscript"
+            },
+            "2": {
+              "name": "entity.name.type.class.gdscript"
+            }
+          }
+        },
+        {
+          "match": "\\b(func)\\s+([A-Za-z_][A-Za-z0-9_]*)",
+          "captures": {
+            "1": {
+              "name": "keyword.control.gdscript"
+            },
+            "2": {
+              "name": "entity.name.function.gdscript"
+            }
+          }
+        },
+        {
+          "match": "\\b(signal)\\s+([A-Za-z_][A-Za-z0-9_]*)",
+          "captures": {
+            "1": {
+              "name": "keyword.control.gdscript"
+            },
+            "2": {
+              "name": "entity.name.function.signal.gdscript"
+            }
+          }
+        },
+        {
+          "match": "\\b(enum)\\s+([A-Za-z_][A-Za-z0-9_]*)",
+          "captures": {
+            "1": {
+              "name": "keyword.control.gdscript"
+            },
+            "2": {
+              "name": "entity.name.type.enum.gdscript"
+            }
+          }
+        },
+        {
+          "match": "\\b(var|const)\\s+([A-Za-z_][A-Za-z0-9_]*)",
+          "captures": {
+            "1": {
+              "name": "keyword.control.gdscript"
+            },
+            "2": {
+              "name": "variable.other.definition.gdscript"
+            }
+          }
+        },
+        {
+          "comment": "property accessors: `get:` / `set(value):`",
+          "match": "^\\s*(get|set)\\b(?=\\s*[(:])",
+          "captures": {
+            "1": {
+              "name": "keyword.control.accessor.gdscript"
+            }
+          }
+        },
+        {
+          "comment": "inline accessors: `var x: int: get = _get_x, set = _set_x`",
+          "match": "(?<=[:,])\\s*(get|set)\\s*(?==)",
+          "captures": {
+            "1": {
+              "name": "keyword.control.accessor.gdscript"
+            }
+          }
+        }
+      ]
+    },
+    "keywords": {
+      "patterns": [
+        {
+          "match": "\\b(if|elif|else|for|while|match|when|break|continue|pass|return|await|yield|breakpoint|assert)\\b",
           "name": "keyword.control.gdscript"
         },
-        "2": {
-          "name": "entity.name.type.class.gdscript"
-        }
-      }
-    },
-    {
-      "match": "\\b(func)\\s+([A-Za-z_][A-Za-z0-9_]*)\\s*(?=\\()",
-      "captures": {
-        "1": {
+        {
+          "match": "\\b(class_name|extends|class|func|var|const|static|abstract|enum|signal|namespace|trait|self|super)\\b",
           "name": "keyword.control.gdscript"
         },
-        "2": {
-          "name": "entity.name.function.gdscript"
+        {
+          "match": "\\b(in|and|or|not|is|as)\\b",
+          "name": "keyword.operator.expression.gdscript"
         }
-      }
+      ]
     },
-    {
-      "match": "\\.\\s*([A-Za-z_][A-Za-z0-9_]*)\\s*(?=\\()",
-      "captures": {
-        "1": {
-          "name": "entity.name.function.gdscript"
-        }
-      }
-    },
-    {
-      "match": "\\b(?!if\\b|elif\\b|else\\b|for\\b|while\\b|match\\b|return\\b|await\\b|yield\\b|class_name\\b|extends\\b|class\\b|func\\b|var\\b|const\\b|static\\b|enum\\b|signal\\b|break\\b|continue\\b|pass\\b|and\\b|or\\b|not\\b|is\\b|as\\b|in\\b|when\\b|self\\b|super\\b)([A-Za-z_][A-Za-z0-9_]*)\\s*(?=\\()",
-      "captures": {
-        "1": {
-          "name": "entity.name.function.gdscript"
-        }
-      }
-    },
-    {
-      "match": "\\b(var|const|signal|enum)\\s+([A-Za-z_][A-Za-z0-9_]*)",
-      "captures": {
-        "1": {
-          "name": "keyword.control.gdscript"
+    "constants": {
+      "patterns": [
+        {
+          "match": "\\b(true|false|null)\\b",
+          "name": "constant.language.gdscript"
         },
-        "2": {
-          "name": "variable.other.definition.gdscript"
+        {
+          "match": "\\b(PI|TAU|INF|NAN)\\b",
+          "name": "constant.language.gdscript"
         }
-      }
+      ]
     },
-    {
-      "match": "\\b([A-Za-z_][A-Za-z0-9_]*)\\s*(?=:=|=|\\+=|\\-=|\\*=|\\/=|%=)",
-      "captures": {
-        "1": {
-          "name": "variable.other.gdscript"
-        }
-      }
-    },
-    {
-      "match": "\\.\\s*([A-Za-z_][A-Za-z0-9_]*)\\b",
-      "captures": {
-        "1": {
-          "name": "variable.other.property.gdscript"
-        }
-      }
-    },
-    {
-      "match": "\\b(?!class_name\\b|extends\\b|class\\b|func\\b|var\\b|const\\b|static\\b|enum\\b|signal\\b|if\\b|elif\\b|else\\b|for\\b|while\\b|match\\b|break\\b|continue\\b|pass\\b|return\\b|await\\b|yield\\b|in\\b|and\\b|or\\b|not\\b|is\\b|as\\b|when\\b|self\\b|super\\b|true\\b|false\\b|null\\b|PI\\b|TAU\\b|INF\\b|NAN\\b|void\\b|bool\\b|int\\b|float\\b|String\\b|StringName\\b|Node\\b|NodePath\\b|Array\\b|Dictionary\\b|Callable\\b|RID\\b|Variant\\b|Vector2\\b|Vector2i\\b|Vector3\\b|Vector3i\\b|Vector4\\b|Vector4i\\b|Color\\b|Rect2\\b|Rect2i\\b|Transform2D\\b|Transform3D\\b|Basis\\b|Quaternion\\b|Plane\\b|AABB\\b|PackedByteArray\\b|PackedInt32Array\\b|PackedInt64Array\\b|PackedFloat32Array\\b|PackedFloat64Array\\b|PackedStringArray\\b|PackedVector2Array\\b|PackedVector3Array\\b|PackedColorArray\\b|Signal\\b)([a-z_][A-Za-z0-9_]*)\\b",
-      "captures": {
-        "1": {
-          "name": "variable.other.gdscript"
-        }
-      }
-    },
-    {
-      "match": "\\b(class_name|extends|class|func|var|const|static|enum|signal|if|elif|else|for|while|match|break|continue|pass|return|await|yield|in|and|or|not|is|as|when|self|super)\\b",
-      "name": "keyword.control.gdscript"
-    },
-    {
-      "match": "\\b(true|false|null|PI|TAU|INF|NAN)\\b",
-      "name": "constant.language.gdscript"
-    },
-    {
-      "match": "\\b(void|bool|int|float|String|StringName|Node|NodePath|Array|Dictionary|Callable|RID|Variant|Vector2|Vector2i|Vector3|Vector3i|Vector4|Vector4i|Color|Rect2|Rect2i|Transform2D|Transform3D|Basis|Quaternion|Plane|AABB|PackedByteArray|PackedInt32Array|PackedInt64Array|PackedFloat32Array|PackedFloat64Array|PackedStringArray|PackedVector2Array|PackedVector3Array|PackedColorArray|Signal)\\b",
+    "builtin-types": {
+      "match": "\\b(void|bool|int|float|String|StringName|NodePath|Array|Dictionary|Callable|Signal|RID|Variant|Object|Vector2|Vector2i|Vector3|Vector3i|Vector4|Vector4i|Color|Rect2|Rect2i|Transform2D|Transform3D|Projection|Basis|Quaternion|Plane|AABB|PackedByteArray|PackedInt32Array|PackedInt64Array|PackedFloat32Array|PackedFloat64Array|PackedStringArray|PackedVector2Array|PackedVector3Array|PackedVector4Array|PackedColorArray)\\b",
       "name": "support.class.gdscript"
     },
-    {
-      "match": "\\b(0x[0-9A-Fa-f]+|0b[01]+|[0-9]+(?:\\.[0-9]+)?(?:[eE][+-]?[0-9]+)?)\\b",
-      "name": "constant.numeric.gdscript"
+    "builtin-functions": {
+      "match": "\\b(print|print_rich|printt|prints|printerr|print_debug|push_error|push_warning|str|str_to_var|var_to_str|bytes_to_var|var_to_bytes|range|len|abs|absi|absf|sign|signi|signf|snapped|snappedi|snappedf|clamp|clampi|clampf|nearest_po2|pingpong|min|mini|minf|max|maxi|maxf|floor|floori|floorf|ceil|ceili|ceilf|round|roundi|roundf|sqrt|fmod|fposmod|posmod|wrap|wrapi|wrapf|pow|log|exp|sin|cos|tan|sinh|cosh|tanh|asin|acos|atan|atan2|asinh|acosh|atanh|deg_to_rad|rad_to_deg|linear_to_db|db_to_linear|step_decimals|lerp|lerpf|lerp_angle|inverse_lerp|remap|smoothstep|move_toward|rotate_toward|ease|is_equal_approx|is_zero_approx|is_finite|is_inf|is_nan|is_instance_valid|is_instance_id_valid|is_same|randi|randf|randfn|randi_range|randf_range|randomize|seed|rand_from_seed|weakref|instance_from_id|type_string|type_convert|typeof|hash|maxi|preload|load|assert|char|ord|Color8|rid_allocate_id|rid_from_int64)\\b(?=\\s*\\()",
+      "name": "support.function.builtin.gdscript"
     },
-    {
-      "match": "\\b[A-Z][A-Z0-9_]*\\b",
+    "member-access": {
+      "patterns": [
+        {
+          "match": "(\\.)\\s*([A-Za-z_][A-Za-z0-9_]*)\\s*(?=\\()",
+          "captures": {
+            "1": {
+              "name": "punctuation.accessor.gdscript"
+            },
+            "2": {
+              "name": "entity.name.function.gdscript"
+            }
+          }
+        },
+        {
+          "comment": "enum entry / constant member: Color.RED, State.IDLE",
+          "match": "(\\.)\\s*([A-Z][A-Z0-9_]*)\\b",
+          "captures": {
+            "1": {
+              "name": "punctuation.accessor.gdscript"
+            },
+            "2": {
+              "name": "constant.other.gdscript"
+            }
+          }
+        },
+        {
+          "comment": "nested type member: Input.MOUSE_MODE / Sprite2D.Foo",
+          "match": "(\\.)\\s*([A-Z][A-Za-z0-9_]*)\\b",
+          "captures": {
+            "1": {
+              "name": "punctuation.accessor.gdscript"
+            },
+            "2": {
+              "name": "entity.name.type.gdscript"
+            }
+          }
+        },
+        {
+          "match": "(\\.)\\s*([A-Za-z_][A-Za-z0-9_]*)\\b",
+          "captures": {
+            "1": {
+              "name": "punctuation.accessor.gdscript"
+            },
+            "2": {
+              "name": "variable.other.property.gdscript"
+            }
+          }
+        }
+      ]
+    },
+    "function-call": {
+      "match": "\\b(?!if\\b|elif\\b|else\\b|for\\b|while\\b|match\\b|when\\b|return\\b|await\\b|yield\\b|assert\\b|breakpoint\\b|class_name\\b|extends\\b|class\\b|func\\b|var\\b|const\\b|static\\b|abstract\\b|enum\\b|signal\\b|break\\b|continue\\b|pass\\b|and\\b|or\\b|not\\b|is\\b|as\\b|in\\b|self\\b|super\\b)([A-Za-z_][A-Za-z0-9_]*)\\s*(?=\\()",
+      "captures": {
+        "1": {
+          "name": "entity.name.function.gdscript"
+        }
+      }
+    },
+    "numbers": {
+      "patterns": [
+        {
+          "match": "\\b0[xX][0-9A-Fa-f_]+\\b",
+          "name": "constant.numeric.hex.gdscript"
+        },
+        {
+          "match": "\\b0[bB][01_]+\\b",
+          "name": "constant.numeric.binary.gdscript"
+        },
+        {
+          "match": "\\b[0-9][0-9_]*\\.[0-9_]*(?:[eE][+-]?[0-9_]+)?\\b",
+          "name": "constant.numeric.float.gdscript"
+        },
+        {
+          "match": "\\b[0-9][0-9_]*(?:[eE][+-]?[0-9_]+)?\\b",
+          "name": "constant.numeric.gdscript"
+        }
+      ]
+    },
+    "screaming-constants": {
+      "match": "\\b[A-Z][A-Z0-9_]*[A-Z0-9]\\b(?!\\s*\\()",
       "name": "constant.other.gdscript"
     },
-    {
-      "match": "\\*\\*|:=|\\+=|\\-=|\\*=|\\/=|%=|==|!=|>=|<=|>|<|=|\\+|\\-|\\*|\\/|%|\\b(?:and|or|not|is|as|in)\\b",
-      "name": "keyword.operator.gdscript"
+    "types": {
+      "comment": "engine and user classes: Node2D, CharacterBody2D, MyClass",
+      "match": "\\b[A-Z][A-Za-z0-9_]*\\b",
+      "name": "entity.name.type.gdscript"
+    },
+    "assignment-targets": {
+      "match": "\\b([A-Za-z_][A-Za-z0-9_]*)\\s*(?==(?!=)|:=|\\+=|-=|\\*=|/=|%=|\\*\\*=|&=|\\|=|\\^=|<<=|>>=)",
+      "captures": {
+        "1": {
+          "name": "variable.other.gdscript"
+        }
+      }
+    },
+    "operators": {
+      "patterns": [
+        {
+          "match": "->|\\*\\*=|<<=|>>=|\\*\\*|:=|\\+=|-=|\\*=|/=|%=|&=|\\|=|\\^=|==|!=|>=|<=|<<|>>|&&|\\|\\||[-+*/%<>=!~^&|]",
+          "name": "keyword.operator.gdscript"
+        }
+      ]
+    },
+    "punctuation": {
+      "patterns": [
+        {
+          "match": "[()]",
+          "name": "punctuation.section.parens.gdscript"
+        },
+        {
+          "match": "[\\[\\]]",
+          "name": "punctuation.section.brackets.gdscript"
+        },
+        {
+          "match": "[{}]",
+          "name": "punctuation.section.braces.gdscript"
+        },
+        {
+          "match": ",",
+          "name": "punctuation.separator.comma.gdscript"
+        },
+        {
+          "match": ":",
+          "name": "punctuation.separator.colon.gdscript"
+        },
+        {
+          "match": ";",
+          "name": "punctuation.terminator.gdscript"
+        },
+        {
+          "match": "\\.",
+          "name": "punctuation.accessor.gdscript"
+        }
+      ]
+    },
+    "variables": {
+      "match": "\\b[A-Za-z_][A-Za-z0-9_]*\\b",
+      "name": "variable.other.gdscript"
+    },
+    "string-placeholders": {
+      "match": "%(?:[-+ 0#]*[0-9*]*(?:\\.[0-9*]+)?[sdfxXoc%]|\\([A-Za-z_][A-Za-z0-9_]*\\)[sdfxXoc])",
+      "name": "constant.other.placeholder.gdscript"
     }
-  ]
+  }
 }
