@@ -862,11 +862,7 @@
     },
     {
       "name": "PHP Variables Inside HTML",
-      "scope": [
-        "variable.other.php.embedded",
-        "punctuation.section.embedded.begin.php",
-        "punctuation.section.embedded.end.php"
-      ],
+      "scope": ["variable.other.php.embedded"],
       "settings": {
         "foreground": "#ffb383"
       }
@@ -1051,6 +1047,123 @@
       ],
       "settings": {
         "foreground": "#8397b3"
+      }
+    },
+    // ---- gaps found across the built-in grammars ----
+    {
+      "name": "Brackets and Parens (JS/TS grammars use meta.brace, not punctuation)",
+      "scope": ["meta.brace.round", "meta.brace.square", "meta.brace.curly"],
+      "settings": {
+        "foreground": "#c2c2c2"
+      }
+    },
+    {
+      "name": "Python Builtin Types and Exceptions",
+      "scope": ["support.type.python", "support.type.exception.python"],
+      "settings": {
+        "foreground": "#b38cce"
+      }
+    },
+    {
+      "name": "Python Function Calls",
+      "scope": ["meta.function-call.generic.python"],
+      "settings": {
+        "foreground": "#a494ea"
+      }
+    },
+    {
+      "name": "Python Attributes and Magic Names",
+      "scope": ["meta.attribute.python", "support.variable.magic.python"],
+      "settings": {
+        "foreground": "#a4c1ff"
+      }
+    },
+    {
+      "name": "Python global / nonlocal",
+      "scope": ["storage.modifier.declaration.python"],
+      "settings": {
+        "foreground": "#ec647d",
+        "fontStyle": "italic"
+      }
+    },
+    {
+      "name": "Modifiers (pub, mut, static, const, declare, extends, ...)",
+      "scope": ["storage.modifier"],
+      "settings": {
+        "foreground": "#ec647d",
+        "fontStyle": "italic"
+      }
+    },
+    {
+      "name": "Labels",
+      "scope": ["entity.name.label"],
+      "settings": {
+        "foreground": "#FFC000",
+        "fontStyle": "italic"
+      }
+    },
+    {
+      "name": "Preprocessor Macro Names",
+      "scope": ["entity.name.other.preprocessor"],
+      "settings": {
+        "foreground": "#FFC000"
+      }
+    },
+    {
+      "name": "C++ Namespaces and Scope Resolution",
+      "scope": ["entity.name.scope-resolution"],
+      "settings": {
+        "foreground": "#b38cce"
+      }
+    },
+    {
+      "name": "C++ Attributes",
+      "scope": ["entity.other.attribute"],
+      "settings": {
+        "foreground": "#FFC000",
+        "fontStyle": "italic"
+      }
+    },
+    {
+      "name": "Shell declare / local / readonly",
+      "scope": ["storage.modifier.shell"],
+      "settings": {
+        "foreground": "#ec647d",
+        "fontStyle": "italic"
+      }
+    },
+    {
+      "name": "CSS Media Queries",
+      "scope": [
+        "meta.at-rule.media.header.css",
+        "support.constant.media.css",
+        "support.type.property-name.media.css"
+      ],
+      "settings": {
+        "foreground": "#a4c1ff"
+      }
+    },
+    {
+      "name": "CSS Keyframe Offsets",
+      "scope": ["entity.other.keyframe-offset.css"],
+      "settings": {
+        "foreground": "#ec647d",
+        "fontStyle": "italic"
+      }
+    },
+    {
+      "name": "Markdown Strikethrough",
+      "scope": ["markup.strikethrough"],
+      "settings": {
+        "foreground": "#6f7176",
+        "fontStyle": "strikethrough"
+      }
+    },
+    {
+      "name": "Markdown Separator",
+      "scope": ["meta.separator.markdown"],
+      "settings": {
+        "foreground": "#6f7176"
       }
     }
   ]
