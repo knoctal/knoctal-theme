@@ -1,0 +1,597 @@
+{
+  "$schema": "https://raw.githubusercontent.com/martinring/tmlanguage/master/tmlanguage.json",
+  "name": "Metal",
+  "scopeName": "source.metal",
+  "fileTypes": [
+    "metal"
+  ],
+  "patterns": [
+    {
+      "include": "#comments"
+    },
+    {
+      "include": "#preprocessor"
+    },
+    {
+      "include": "#strings"
+    },
+    {
+      "include": "#attributes"
+    },
+    {
+      "include": "#declarations"
+    },
+    {
+      "include": "#keywords"
+    },
+    {
+      "include": "#constants"
+    },
+    {
+      "include": "#enumerants"
+    },
+    {
+      "include": "#templates"
+    },
+    {
+      "include": "#types"
+    },
+    {
+      "include": "#numbers"
+    },
+    {
+      "include": "#member-access"
+    },
+    {
+      "include": "#namespaces"
+    },
+    {
+      "include": "#function-call"
+    },
+    {
+      "include": "#user-types"
+    },
+    {
+      "include": "#screaming-constants"
+    },
+    {
+      "include": "#operators"
+    },
+    {
+      "include": "#punctuation"
+    },
+    {
+      "include": "#variables"
+    }
+  ],
+  "repository": {
+    "comments": {
+      "patterns": [
+        {
+          "name": "comment.block.documentation.metal",
+          "begin": "/\\*\\*(?![*/])",
+          "end": "\\*/",
+          "patterns": []
+        },
+        {
+          "name": "comment.block.metal",
+          "begin": "/\\*",
+          "end": "\\*/",
+          "patterns": []
+        },
+        {
+          "match": "//.*$",
+          "name": "comment.line.double-slash.metal"
+        }
+      ]
+    },
+    "preprocessor": {
+      "patterns": [
+        {
+          "match": "^\\s*(#\\s*define)\\s+([A-Za-z_][A-Za-z0-9_]*)",
+          "captures": {
+            "1": {
+              "name": "keyword.control.directive.metal"
+            },
+            "2": {
+              "name": "entity.name.function.preprocessor.metal"
+            }
+          }
+        },
+        {
+          "match": "^\\s*(#\\s*(?:undef|ifdef|ifndef))\\s+([A-Za-z_][A-Za-z0-9_]*)",
+          "captures": {
+            "1": {
+              "name": "keyword.control.directive.metal"
+            },
+            "2": {
+              "name": "entity.name.function.preprocessor.metal"
+            }
+          }
+        },
+        {
+          "match": "^\\s*(#\\s*include)\\s*(<[^>]*>)",
+          "captures": {
+            "1": {
+              "name": "keyword.control.directive.metal"
+            },
+            "2": {
+              "name": "string.quoted.other.lt-gt.include.metal"
+            }
+          }
+        },
+        {
+          "match": "^\\s*(#\\s*error)\\b(.*)$",
+          "captures": {
+            "1": {
+              "name": "keyword.control.directive.metal"
+            },
+            "2": {
+              "name": "string.unquoted.error.metal"
+            }
+          }
+        },
+        {
+          "match": "^\\s*(#\\s*(?:define|undef|ifdef|ifndef|if|elif|else|endif|include|import|pragma|error|warning|line))\\b",
+          "captures": {
+            "1": {
+              "name": "keyword.control.directive.metal"
+            }
+          }
+        },
+        {
+          "match": "\\bdefined\\b",
+          "name": "keyword.control.directive.metal"
+        },
+        {
+          "match": "##?",
+          "name": "keyword.operator.preprocessor.metal"
+        },
+        {
+          "match": "\\\\$",
+          "name": "punctuation.separator.continuation.metal"
+        }
+      ]
+    },
+    "strings": {
+      "patterns": [
+        {
+          "name": "string.quoted.double.metal",
+          "begin": "\"",
+          "end": "\"|(?=$)",
+          "patterns": [
+            {
+              "match": "\\\\.",
+              "name": "constant.character.escape.metal"
+            }
+          ]
+        }
+      ]
+    },
+    "attributes": {
+      "begin": "(\\[\\[)",
+      "beginCaptures": {
+        "1": {
+          "name": "punctuation.section.attribute.metal"
+        }
+      },
+      "end": "(\\]\\])",
+      "endCaptures": {
+        "1": {
+          "name": "punctuation.section.attribute.metal"
+        }
+      },
+      "patterns": [
+        {
+          "include": "#comments"
+        },
+        {
+          "include": "#strings"
+        },
+        {
+          "include": "#numbers"
+        },
+        {
+          "include": "#screaming-constants"
+        },
+        {
+          "match": "\\b(?:true|false)\\b",
+          "name": "constant.language.metal"
+        },
+        {
+          "match": "(?<=\\()\\s*[A-Za-z_][A-Za-z0-9_]*\\b",
+          "name": "variable.other.metal"
+        },
+        {
+          "match": "\\b[A-Za-z_][A-Za-z0-9_]*\\b",
+          "name": "entity.other.attribute.metal"
+        },
+        {
+          "include": "#operators"
+        },
+        {
+          "include": "#punctuation"
+        }
+      ]
+    },
+    "declarations": {
+      "patterns": [
+        {
+          "match": "\\b(using)\\s+(namespace)\\s+([A-Za-z_][A-Za-z0-9_]*(?:::[A-Za-z_][A-Za-z0-9_]*)*)",
+          "captures": {
+            "1": {
+              "name": "keyword.other.metal"
+            },
+            "2": {
+              "name": "keyword.other.metal"
+            },
+            "3": {
+              "name": "entity.name.namespace.metal"
+            }
+          }
+        },
+        {
+          "match": "\\b(using)\\s+([A-Za-z_][A-Za-z0-9_]*)\\s*(?==)",
+          "captures": {
+            "1": {
+              "name": "keyword.other.metal"
+            },
+            "2": {
+              "name": "entity.name.type.alias.metal"
+            }
+          }
+        },
+        {
+          "match": "\\b(namespace)\\s+([A-Za-z_][A-Za-z0-9_]*(?:::[A-Za-z_][A-Za-z0-9_]*)*)",
+          "captures": {
+            "1": {
+              "name": "keyword.other.metal"
+            },
+            "2": {
+              "name": "entity.name.namespace.metal"
+            }
+          }
+        },
+        {
+          "match": "\\b(enum)\\s+(class|struct)\\s+([A-Za-z_][A-Za-z0-9_]*)",
+          "captures": {
+            "1": {
+              "name": "storage.type.enum.metal"
+            },
+            "2": {
+              "name": "storage.type.enum.metal"
+            },
+            "3": {
+              "name": "entity.name.type.enum.metal"
+            }
+          }
+        },
+        {
+          "match": "\\b(struct|class|union|enum|typename)\\s+([A-Za-z_][A-Za-z0-9_]*)",
+          "captures": {
+            "1": {
+              "name": "storage.type.struct.metal"
+            },
+            "2": {
+              "name": "entity.name.type.metal"
+            }
+          }
+        },
+        {
+          "comment": "constant Uniforms &u / device const Particle *p",
+          "match": "\\b(constant|device|thread|threadgroup_imageblock|threadgroup|object_data|ray_data)\\s+(?:(const)\\s+)?(?!(?:(?:packed_)?(?:bool|u?char|u?short|u?int|u?long|half|b?float)[234](?:x[234])?|void|bool|u?char|u?short|u?int|u?long|half|b?float|signed|unsigned|auto|size_t|ptrdiff_t|u?int(?:8|16|32|64)_t|atomic_(?:bool|int|uint|ulong|float)|texture(?:1d|2d|3d|cube)(?:_ms)?(?:_array)?|depth(?:2d|cube)(?:_ms)?(?:_array)?|texture_buffer|sampler|acceleration_structure|intersector|intersection_(?:result|query|params|function_table)|visible_function_table|patch_control_point|imageblock|command_buffer|(?:render|compute)_command|mesh_grid_properties|array_ref|const|atomic|vec|matrix|array)\\b)([A-Za-z_][A-Za-z0-9_]*)(?=\\s*(?:const\\s*)?[&*])",
+          "captures": {
+            "1": {
+              "name": "storage.modifier.metal"
+            },
+            "2": {
+              "name": "storage.modifier.metal"
+            },
+            "3": {
+              "name": "entity.name.type.metal"
+            }
+          }
+        }
+      ]
+    },
+    "keywords": {
+      "patterns": [
+        {
+          "match": "\\b(?:if|else|for|while|do|switch|case|default|break|continue|return)\\b",
+          "name": "keyword.control.metal"
+        },
+        {
+          "match": "\\b(?:constant|device|thread|threadgroup_imageblock|threadgroup|object_data|ray_data|vertex|fragment|kernel|const|constexpr|static|inline|volatile|extern|public|private|protected)\\b",
+          "name": "storage.modifier.metal"
+        },
+        {
+          "match": "\\b(?:using|namespace|typedef|operator|sizeof|alignof)\\b",
+          "name": "keyword.other.metal"
+        },
+        {
+          "match": "\\b(?:struct|class|union|enum|typename)\\b",
+          "name": "storage.type.struct.metal"
+        }
+      ]
+    },
+    "constants": {
+      "patterns": [
+        {
+          "match": "\\b(?:true|false|nullptr|NULL|this|INFINITY|NAN)\\b",
+          "name": "constant.language.metal"
+        },
+        {
+          "match": "\\bM_[A-Z0-9_]+_[FH]\\b",
+          "name": "constant.language.metal"
+        },
+        {
+          "match": "\\bmemory_order_[a-z_]+\\b",
+          "name": "constant.other.metal"
+        }
+      ]
+    },
+    "enumerants": {
+      "patterns": [
+        {
+          "comment": "access::read_write, filter::linear",
+          "match": "\\b(access|address|[strp]_address|coord|filter|(?:min|mag|mip)_filter|compare_func|border_color|mem_flags|memory_order|component|reduction|topology|intersection_type|primitive_type)(::)([A-Za-z_][A-Za-z0-9_]*)",
+          "captures": {
+            "1": {
+              "name": "entity.name.type.enum.metal"
+            },
+            "2": {
+              "name": "punctuation.separator.scope-resolution.metal"
+            },
+            "3": {
+              "name": "constant.other.metal"
+            }
+          }
+        },
+        {
+          "match": "(?<=::)[A-Z][A-Za-z0-9_]*(?=\\s*[,;)?:])",
+          "name": "constant.other.metal"
+        }
+      ]
+    },
+    "templates": {
+      "patterns": [
+        {
+          "begin": "\\b(template)\\s*(<)",
+          "beginCaptures": {
+            "1": {
+              "name": "keyword.other.metal"
+            },
+            "2": {
+              "name": "punctuation.definition.typeparameters.metal"
+            }
+          },
+          "end": "(>)|(?=[;{}])",
+          "endCaptures": {
+            "1": {
+              "name": "punctuation.definition.typeparameters.metal"
+            }
+          },
+          "patterns": [
+            {
+              "include": "$self"
+            }
+          ]
+        },
+        {
+          "begin": "(\\b(?:texture(?:1d|2d|3d|cube)(?:_ms)?(?:_array)?|depth(?:2d|cube)(?:_ms)?(?:_array)?|texture_buffer|sampler|acceleration_structure|intersector|intersection_(?:result|query|params|function_table)|visible_function_table|patch_control_point|imageblock|command_buffer|(?:render|compute)_command|mesh_grid_properties|array_ref)\\b)\\s*(<)",
+          "beginCaptures": {
+            "1": {
+              "name": "support.class.texture.metal"
+            },
+            "2": {
+              "name": "punctuation.definition.typeparameters.metal"
+            }
+          },
+          "end": "(>)|(?=[;{}])",
+          "endCaptures": {
+            "1": {
+              "name": "punctuation.definition.typeparameters.metal"
+            }
+          },
+          "patterns": [
+            {
+              "include": "$self"
+            }
+          ]
+        },
+        {
+          "begin": "\\b(vec|matrix|array|atomic|mesh)\\s*(<)",
+          "beginCaptures": {
+            "1": {
+              "name": "storage.type.metal"
+            },
+            "2": {
+              "name": "punctuation.definition.typeparameters.metal"
+            }
+          },
+          "end": "(>)|(?=[;{}])",
+          "endCaptures": {
+            "1": {
+              "name": "punctuation.definition.typeparameters.metal"
+            }
+          },
+          "patterns": [
+            {
+              "include": "$self"
+            }
+          ]
+        },
+        {
+          "begin": "\\b(as_type|static_cast|reinterpret_cast)\\s*(<)",
+          "beginCaptures": {
+            "1": {
+              "name": "support.function.builtin.metal"
+            },
+            "2": {
+              "name": "punctuation.definition.typeparameters.metal"
+            }
+          },
+          "end": "(>)|(?=[;{}])",
+          "endCaptures": {
+            "1": {
+              "name": "punctuation.definition.typeparameters.metal"
+            }
+          },
+          "patterns": [
+            {
+              "include": "$self"
+            }
+          ]
+        }
+      ]
+    },
+    "types": {
+      "patterns": [
+        {
+          "match": "\\b(?:texture(?:1d|2d|3d|cube)(?:_ms)?(?:_array)?|depth(?:2d|cube)(?:_ms)?(?:_array)?|texture_buffer|sampler|acceleration_structure|intersector|intersection_(?:result|query|params|function_table)|visible_function_table|patch_control_point|imageblock|command_buffer|(?:render|compute)_command|mesh_grid_properties|array_ref)\\b",
+          "name": "support.class.texture.metal"
+        },
+        {
+          "match": "\\b(?:(?:packed_)?(?:bool|u?char|u?short|u?int|u?long|half|b?float)[234](?:x[234])?|void|bool|u?char|u?short|u?int|u?long|half|b?float|signed|unsigned|auto|size_t|ptrdiff_t|u?int(?:8|16|32|64)_t|atomic_(?:bool|int|uint|ulong|float))\\b",
+          "name": "storage.type.metal"
+        }
+      ]
+    },
+    "numbers": {
+      "patterns": [
+        {
+          "match": "\\b0[xX][0-9A-Fa-f]+(?:[uU]?[lL]|[uU])?\\b",
+          "name": "constant.numeric.hex.metal"
+        },
+        {
+          "match": "(?:\\b[0-9]+\\.[0-9]*|(?<![A-Za-z0-9_])\\.[0-9]+)(?:[eE][+-]?[0-9]+)?(?:(?:[fFhH]|bf|BF)\\b)?",
+          "name": "constant.numeric.float.metal"
+        },
+        {
+          "match": "\\b[0-9]+(?:[eE][+-]?[0-9]+(?:[fFhH]|bf|BF)?|[fFhH]|bf|BF)\\b",
+          "name": "constant.numeric.float.metal"
+        },
+        {
+          "match": "\\b[0-9]+(?:[uU]?[lL]|[uU])?\\b",
+          "name": "constant.numeric.metal"
+        }
+      ]
+    },
+    "namespaces": {
+      "match": "\\b([A-Za-z_][A-Za-z0-9_]*)\\s*(::)",
+      "captures": {
+        "1": {
+          "name": "entity.name.namespace.metal"
+        },
+        "2": {
+          "name": "punctuation.separator.scope-resolution.metal"
+        }
+      }
+    },
+    "member-access": {
+      "patterns": [
+        {
+          "match": "(\\.)\\s*([A-Za-z_][A-Za-z0-9_]*)\\s*(?=\\()",
+          "captures": {
+            "1": {
+              "name": "punctuation.accessor.metal"
+            },
+            "2": {
+              "name": "entity.name.function.metal"
+            }
+          }
+        },
+        {
+          "match": "(\\.)\\s*([A-Za-z_][A-Za-z0-9_]*)\\b",
+          "captures": {
+            "1": {
+              "name": "punctuation.accessor.metal"
+            },
+            "2": {
+              "name": "variable.other.property.metal"
+            }
+          }
+        },
+        {
+          "match": "(->)\\s*([A-Za-z_][A-Za-z0-9_]*)\\s*(?=\\()",
+          "captures": {
+            "1": {
+              "name": "punctuation.accessor.metal"
+            },
+            "2": {
+              "name": "entity.name.function.metal"
+            }
+          }
+        },
+        {
+          "match": "(->)\\s*([A-Za-z_][A-Za-z0-9_]*)\\b",
+          "captures": {
+            "1": {
+              "name": "punctuation.accessor.metal"
+            },
+            "2": {
+              "name": "variable.other.property.metal"
+            }
+          }
+        }
+      ]
+    },
+    "function-call": {
+      "match": "\\b([A-Za-z_][A-Za-z0-9_]*)\\s*(?=\\()",
+      "captures": {
+        "1": {
+          "name": "entity.name.function.metal"
+        }
+      }
+    },
+    "user-types": {
+      "comment": "user struct in a declaration: Light sun; / Light make(...)",
+      "match": "\\b[A-Za-z_][A-Za-z0-9_]*(?=\\s+[A-Za-z_][A-Za-z0-9_]*\\s*[=;,()\\[])",
+      "name": "entity.name.type.metal"
+    },
+    "screaming-constants": {
+      "match": "\\b[A-Z][A-Z0-9_]*[A-Z0-9]\\b",
+      "name": "constant.other.metal"
+    },
+    "operators": {
+      "match": "<<=|>>=|\\+\\+|--|\\+=|-=|\\*=|/=|%=|&=|\\|=|\\^=|==|!=|>=|<=|<<|>>|&&|\\|\\||\\^\\^|[-+*/%<>=!~^&|?]",
+      "name": "keyword.operator.metal"
+    },
+    "punctuation": {
+      "patterns": [
+        {
+          "match": "[()]",
+          "name": "punctuation.section.parens.metal"
+        },
+        {
+          "match": "[\\[\\]]",
+          "name": "punctuation.section.brackets.metal"
+        },
+        {
+          "match": "[{}]",
+          "name": "punctuation.section.braces.metal"
+        },
+        {
+          "match": ",",
+          "name": "punctuation.separator.comma.metal"
+        },
+        {
+          "match": "::?",
+          "name": "punctuation.separator.colon.metal"
+        },
+        {
+          "match": ";",
+          "name": "punctuation.terminator.metal"
+        },
+        {
+          "match": "\\.",
+          "name": "punctuation.accessor.metal"
+        }
+      ]
+    },
+    "variables": {
+      "match": "\\b[A-Za-z_][A-Za-z0-9_]*\\b",
+      "name": "variable.other.metal"
+    }
+  }
+}

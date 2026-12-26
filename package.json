@@ -2,7 +2,7 @@
   "name": "knoctal-theme",
   "displayName": "Knoctal Theme",
   "description": "Knoctal dark theme for VS Code",
-  "version": "0.1.16",
+  "version": "0.1.17",
   "publisher": "najmiter",
   "engines": {
     "vscode": "^1.60.0"
@@ -70,6 +70,92 @@
         "extensions": [
           ".gd"
         ]
+      },
+      {
+        "id": "gdshader",
+        "aliases": [
+          "Godot Shader",
+          "gdshader",
+          "GDShader"
+        ],
+        "extensions": [
+          ".gdshader",
+          ".gdshaderinc"
+        ],
+        "configuration": "./syntaxes/shader.language-configuration.json"
+      },
+      {
+        "id": "gdresource",
+        "aliases": [
+          "Godot Resource",
+          "gdresource"
+        ],
+        "extensions": [
+          ".tscn",
+          ".tres",
+          ".escn",
+          ".godot",
+          ".import",
+          ".remap",
+          ".gdextension",
+          ".gdns",
+          ".gdnlib",
+          ".uid"
+        ],
+        "filenames": [
+          "export_presets.cfg",
+          "plugin.cfg"
+        ],
+        "configuration": "./syntaxes/gdresource.language-configuration.json"
+      },
+      {
+        "id": "glsl",
+        "aliases": [
+          "GLSL",
+          "glsl"
+        ],
+        "extensions": [
+          ".glsl",
+          ".vert",
+          ".frag",
+          ".geom",
+          ".comp",
+          ".tesc",
+          ".tese",
+          ".mesh",
+          ".task",
+          ".rgen",
+          ".rint",
+          ".rahit",
+          ".rchit",
+          ".rmiss",
+          ".rcall",
+          ".fsh"
+        ],
+        "firstLine": "^#version\\s+\\d{3}\\b",
+        "configuration": "./syntaxes/shader.language-configuration.json"
+      },
+      {
+        "id": "wgsl",
+        "aliases": [
+          "WGSL",
+          "wgsl"
+        ],
+        "extensions": [
+          ".wgsl"
+        ],
+        "configuration": "./syntaxes/shader.language-configuration.json"
+      },
+      {
+        "id": "metal",
+        "aliases": [
+          "Metal",
+          "metal"
+        ],
+        "extensions": [
+          ".metal"
+        ],
+        "configuration": "./syntaxes/shader.language-configuration.json"
       }
     ],
     "grammars": [
@@ -87,6 +173,43 @@
         "language": "gdscript",
         "scopeName": "source.gdscript",
         "path": "./syntaxes/gdscript.tmLanguage.json"
+      },
+      {
+        "language": "gdshader",
+        "scopeName": "source.gdshader",
+        "path": "./syntaxes/gdshader.tmLanguage.json"
+      },
+      {
+        "language": "gdresource",
+        "scopeName": "source.gdresource",
+        "path": "./syntaxes/gdresource.tmLanguage.json",
+        "embeddedLanguages": {
+          "meta.embedded.block.gdshader": "gdshader",
+          "meta.embedded.block.gdscript": "gdscript"
+        }
+      },
+      {
+        "language": "glsl",
+        "scopeName": "source.glsl",
+        "path": "./syntaxes/glsl.tmLanguage.json"
+      },
+      {
+        "language": "wgsl",
+        "scopeName": "source.wgsl",
+        "path": "./syntaxes/wgsl.tmLanguage.json"
+      },
+      {
+        "language": "metal",
+        "scopeName": "source.metal",
+        "path": "./syntaxes/metal.tmLanguage.json"
+      },
+      {
+        "scopeName": "injection.hlsl",
+        "path": "./syntaxes/hlsl.injection.tmLanguage.json",
+        "injectTo": [
+          "source.hlsl",
+          "source.shaderlab"
+        ]
       }
     ]
   },
@@ -99,7 +222,14 @@
     "kotlin theme",
     "gdscript theme",
     "godot",
-    "godot script"
+    "godot script",
+    "godot shader",
+    "gdshader",
+    "shader theme",
+    "glsl",
+    "wgsl",
+    "hlsl",
+    "metal"
   ],
   "license": "CC BY-ND 4.0",
   "devDependencies": {

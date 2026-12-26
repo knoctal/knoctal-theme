@@ -17,7 +17,12 @@ A dark theme for Visual Studio Code that's easy on the eyes.
 - PHP
 - Markdown
 - Kotlin
-- GDScript (Godot)
+- Godot (GDScript, shaders, scenes, resources, project files)
+- GLSL
+- WGSL
+- Metal
+- HLSL
+- ShaderLab
 
 > [!NOTE]
 > The languages mentioned above are tested. It'll work with others (not mentioned here as well), but some parts may not highlight properly as expected.

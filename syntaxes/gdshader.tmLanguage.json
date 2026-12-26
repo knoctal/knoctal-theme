@@ -1,0 +1,422 @@
+{
+  "$schema": "https://raw.githubusercontent.com/martinring/tmlanguage/master/tmlanguage.json",
+  "name": "Godot Shader",
+  "scopeName": "source.gdshader",
+  "fileTypes": [
+    "gdshader",
+    "gdshaderinc"
+  ],
+  "patterns": [
+    {
+      "include": "#comments"
+    },
+    {
+      "include": "#preprocessor"
+    },
+    {
+      "include": "#strings"
+    },
+    {
+      "include": "#declarations"
+    },
+    {
+      "include": "#keywords"
+    },
+    {
+      "include": "#hints"
+    },
+    {
+      "include": "#constants"
+    },
+    {
+      "include": "#types"
+    },
+    {
+      "include": "#numbers"
+    },
+    {
+      "include": "#member-access"
+    },
+    {
+      "include": "#builtin-variables"
+    },
+    {
+      "include": "#builtin-functions"
+    },
+    {
+      "include": "#function-call"
+    },
+    {
+      "include": "#user-types"
+    },
+    {
+      "include": "#screaming-constants"
+    },
+    {
+      "include": "#operators"
+    },
+    {
+      "include": "#punctuation"
+    },
+    {
+      "include": "#variables"
+    }
+  ],
+  "repository": {
+    "comments": {
+      "patterns": [
+        {
+          "name": "comment.block.documentation.gdshader",
+          "begin": "/\\*\\*(?![*/])",
+          "end": "\\*/",
+          "patterns": []
+        },
+        {
+          "name": "comment.block.gdshader",
+          "begin": "/\\*",
+          "end": "\\*/",
+          "patterns": []
+        },
+        {
+          "match": "//.*$",
+          "name": "comment.line.double-slash.gdshader"
+        }
+      ]
+    },
+    "preprocessor": {
+      "patterns": [
+        {
+          "match": "^\\s*(#\\s*define)\\s+([A-Za-z_][A-Za-z0-9_]*)",
+          "captures": {
+            "1": {
+              "name": "keyword.control.directive.gdshader"
+            },
+            "2": {
+              "name": "entity.name.function.preprocessor.gdshader"
+            }
+          }
+        },
+        {
+          "match": "^\\s*(#\\s*(?:undef|ifdef|ifndef))\\s+([A-Za-z_][A-Za-z0-9_]*)",
+          "captures": {
+            "1": {
+              "name": "keyword.control.directive.gdshader"
+            },
+            "2": {
+              "name": "entity.name.function.preprocessor.gdshader"
+            }
+          }
+        },
+        {
+          "match": "^\\s*(#\\s*include)\\s*(<[^>]*>)",
+          "captures": {
+            "1": {
+              "name": "keyword.control.directive.gdshader"
+            },
+            "2": {
+              "name": "string.quoted.other.lt-gt.include.gdshader"
+            }
+          }
+        },
+        {
+          "match": "^\\s*(#\\s*error)\\b(.*)$",
+          "captures": {
+            "1": {
+              "name": "keyword.control.directive.gdshader"
+            },
+            "2": {
+              "name": "string.unquoted.error.gdshader"
+            }
+          }
+        },
+        {
+          "match": "^\\s*(#\\s*(?:define|undef|ifdef|ifndef|if|elif|else|endif|include|pragma|error))\\b",
+          "captures": {
+            "1": {
+              "name": "keyword.control.directive.gdshader"
+            }
+          }
+        },
+        {
+          "match": "\\bdefined\\b",
+          "name": "keyword.control.directive.gdshader"
+        },
+        {
+          "match": "##?",
+          "name": "keyword.operator.preprocessor.gdshader"
+        },
+        {
+          "match": "\\\\$",
+          "name": "punctuation.separator.continuation.gdshader"
+        }
+      ]
+    },
+    "strings": {
+      "patterns": [
+        {
+          "name": "string.quoted.double.gdshader",
+          "begin": "\"",
+          "end": "\"|(?=$)",
+          "patterns": [
+            {
+              "match": "\\\\.",
+              "name": "constant.character.escape.gdshader"
+            }
+          ]
+        }
+      ]
+    },
+    "declarations": {
+      "patterns": [
+        {
+          "match": "\\b(shader_type)\\s+([A-Za-z_][A-Za-z0-9_]*)",
+          "captures": {
+            "1": {
+              "name": "keyword.other.gdshader"
+            },
+            "2": {
+              "name": "constant.other.shader-type.gdshader"
+            }
+          }
+        },
+        {
+          "begin": "\\b(render_mode)\\b",
+          "beginCaptures": {
+            "1": {
+              "name": "keyword.other.gdshader"
+            }
+          },
+          "end": "(;)|(?=\\})",
+          "endCaptures": {
+            "1": {
+              "name": "punctuation.terminator.gdshader"
+            }
+          },
+          "patterns": [
+            {
+              "include": "#comments"
+            },
+            {
+              "include": "#numbers"
+            },
+            {
+              "match": "\\b[A-Za-z_][A-Za-z0-9_]*\\b",
+              "name": "constant.other.render-mode.gdshader"
+            },
+            {
+              "include": "#punctuation"
+            }
+          ]
+        },
+        {
+          "begin": "\\b(stencil_mode)\\b",
+          "beginCaptures": {
+            "1": {
+              "name": "keyword.other.gdshader"
+            }
+          },
+          "end": "(;)|(?=\\})",
+          "endCaptures": {
+            "1": {
+              "name": "punctuation.terminator.gdshader"
+            }
+          },
+          "patterns": [
+            {
+              "include": "#comments"
+            },
+            {
+              "include": "#numbers"
+            },
+            {
+              "match": "\\b[A-Za-z_][A-Za-z0-9_]*\\b",
+              "name": "constant.other.stencil-mode.gdshader"
+            },
+            {
+              "include": "#punctuation"
+            }
+          ]
+        },
+        {
+          "match": "\\b(group_uniforms)\\b(?:\\s+([A-Za-z_][A-Za-z0-9_]*(?:\\.[A-Za-z_][A-Za-z0-9_]*)?))?",
+          "captures": {
+            "1": {
+              "name": "keyword.other.gdshader"
+            },
+            "2": {
+              "name": "entity.name.namespace.uniform-group.gdshader"
+            }
+          }
+        },
+        {
+          "match": "\\b(struct)\\s+([A-Za-z_][A-Za-z0-9_]*)",
+          "captures": {
+            "1": {
+              "name": "storage.type.struct.gdshader"
+            },
+            "2": {
+              "name": "entity.name.type.struct.gdshader"
+            }
+          }
+        }
+      ]
+    },
+    "keywords": {
+      "patterns": [
+        {
+          "match": "\\b(?:if|else|for|while|do|switch|case|default|break|continue|return|discard)\\b",
+          "name": "keyword.control.gdshader"
+        },
+        {
+          "match": "\\b(?:global|instance)(?=\\s+uniform\\b)",
+          "name": "storage.modifier.gdshader"
+        },
+        {
+          "match": "\\b(?:uniform|varying|const|flat|smooth|in|out|inout|lowp|mediump|highp)\\b",
+          "name": "storage.modifier.gdshader"
+        },
+        {
+          "match": "\\b(?:shader_type|render_mode|stencil_mode)\\b",
+          "name": "keyword.other.gdshader"
+        },
+        {
+          "match": "\\bstruct\\b",
+          "name": "storage.type.struct.gdshader"
+        }
+      ]
+    },
+    "hints": {
+      "comment": "uniform hints: source_color, hint_range(0, 1), filter_nearest",
+      "match": "\\b(?:source_color|color_conversion_disabled|hint_range|hint_enum|instance_index|hint_normal|hint_default_white|hint_default_black|hint_default_transparent|hint_anisotropy|hint_roughness_r|hint_roughness_g|hint_roughness_b|hint_roughness_a|hint_roughness_normal|hint_roughness_gray|hint_screen_texture|hint_normal_roughness_texture|hint_depth_texture|hint_blit_source0|hint_blit_source1|hint_blit_source2|hint_blit_source3|filter_nearest|filter_linear|filter_nearest_mipmap|filter_linear_mipmap|filter_nearest_mipmap_anisotropic|filter_linear_mipmap_anisotropic|repeat_enable|repeat_disable|no_storage|no_editor)\\b",
+      "name": "entity.other.attribute.hint.gdshader"
+    },
+    "constants": {
+      "match": "\\b(?:true|false|PI|TAU|E|OUTPUT_IS_SRGB|CLIP_SPACE_FAR|IS_MULTIVIEW)\\b",
+      "name": "constant.language.gdshader"
+    },
+    "types": {
+      "patterns": [
+        {
+          "match": "\\b(?:sampler2D|isampler2D|usampler2D|sampler2DArray|isampler2DArray|usampler2DArray|sampler3D|isampler3D|usampler3D|samplerCube|samplerCubeArray|samplerExternalOES)\\b",
+          "name": "support.class.sampler.gdshader"
+        },
+        {
+          "match": "\\b(?:void|bool|bvec2|bvec3|bvec4|int|ivec2|ivec3|ivec4|uint|uvec2|uvec3|uvec4|float|vec2|vec3|vec4|mat2|mat3|mat4)\\b",
+          "name": "storage.type.gdshader"
+        }
+      ]
+    },
+    "numbers": {
+      "patterns": [
+        {
+          "match": "\\b0[xX][0-9A-Fa-f]+(?:[uU])?\\b",
+          "name": "constant.numeric.hex.gdshader"
+        },
+        {
+          "match": "(?:\\b[0-9]+\\.[0-9]*|(?<![A-Za-z0-9_])\\.[0-9]+)(?:[eE][+-]?[0-9]+)?(?:(?:[fF])\\b)?",
+          "name": "constant.numeric.float.gdshader"
+        },
+        {
+          "match": "\\b[0-9]+(?:[eE][+-]?[0-9]+(?:[fF])?|[fF])\\b",
+          "name": "constant.numeric.float.gdshader"
+        },
+        {
+          "match": "\\b[0-9]+(?:[uU])?\\b",
+          "name": "constant.numeric.gdshader"
+        }
+      ]
+    },
+    "builtin-variables": {
+      "comment": "stage inputs and outputs: VERTEX, ALBEDO, UV, TIME",
+      "match": "\\b(?:TIME|EXPOSURE|IN_SHADOW_PASS|VERTEX|NORMAL|TANGENT|BINORMAL|POSITION|UV|UV2|COLOR|POINT_SIZE|Z_CLIP_SCALE|INSTANCE_ID|INSTANCE_CUSTOM|VERTEX_ID|ROUGHNESS|BONE_INDICES|BONE_WEIGHTS|CUSTOM0|CUSTOM1|CUSTOM2|CUSTOM3|MODEL_MATRIX|MODEL_NORMAL_MATRIX|VIEW_MATRIX|INV_VIEW_MATRIX|PROJECTION_MATRIX|INV_PROJECTION_MATRIX|MODELVIEW_MATRIX|MODELVIEW_NORMAL_MATRIX|VIEWPORT_SIZE|MAIN_CAM_INV_VIEW_MATRIX|NODE_POSITION_WORLD|CAMERA_POSITION_WORLD|CAMERA_DIRECTION_WORLD|CAMERA_VISIBLE_LAYERS|NODE_POSITION_VIEW|VIEW_INDEX|VIEW_MONO_LEFT|VIEW_RIGHT|EYE_OFFSET|LIGHT_VERTEX|FRAGCOORD|FRONT_FACING|VIEW|NORMAL_MAP|NORMAL_MAP_DEPTH|BENT_NORMAL_MAP|ALBEDO|PREMUL_ALPHA_FACTOR|ALPHA|METALLIC|SPECULAR|RIM|RIM_TINT|CLEARCOAT|CLEARCOAT_ROUGHNESS|ANISOTROPY|ANISOTROPY_FLOW|SSS_STRENGTH|SSS_TRANSMITTANCE_COLOR|SSS_TRANSMITTANCE_DEPTH|SSS_TRANSMITTANCE_BOOST|BACKLIGHT|AO|AO_LIGHT_AFFECT|EMISSION|DEPTH|SCREEN_UV|POINT_COORD|FOG|RADIANCE|IRRADIANCE|ALPHA_SCISSOR_THRESHOLD|ALPHA_HASH_SCALE|ALPHA_ANTIALIASING_EDGE|ALPHA_TEXTURE_COORDINATE|STREAMING_LOD|SPECULAR_AMOUNT|LIGHT|LIGHT_COLOR|LIGHT_IS_DIRECTIONAL|LIGHT_IS_AREA|LIGHT_AREA_DIFFUSE_MULTIPLIER|LIGHT_AREA_SPECULAR_MULTIPLIER|ATTENUATION|DIFFUSE_LIGHT|SPECULAR_LIGHT|CANVAS_MATRIX|SCREEN_MATRIX|AT_LIGHT_PASS|TEXTURE_PIXEL_SIZE|SHADOW_VERTEX|TEXTURE|NORMAL_TEXTURE|SPECULAR_SHININESS_TEXTURE|SPECULAR_SHININESS|REGION_RECT|SCREEN_PIXEL_SIZE|LIGHT_POSITION|LIGHT_DIRECTION|LIGHT_ENERGY|SHADOW_MODULATE|VELOCITY|MASS|ACTIVE|CUSTOM|USERDATA1|USERDATA2|USERDATA3|USERDATA4|USERDATA5|USERDATA6|TRANSFORM|LIFETIME|DELTA|NUMBER|INDEX|EMISSION_TRANSFORM|EMITTER_VELOCITY|INTERPOLATE_TO_END|RANDOM_SEED|FLAG_EMIT_POSITION|FLAG_EMIT_ROT_SCALE|FLAG_EMIT_VELOCITY|FLAG_EMIT_COLOR|FLAG_EMIT_CUSTOM|RESTART_POSITION|RESTART_ROT_SCALE|RESTART_VELOCITY|RESTART_COLOR|RESTART_CUSTOM|AMOUNT_RATIO|RESTART|COLLIDED|COLLISION_NORMAL|COLLISION_DEPTH|ATTRACTOR_FORCE|AT_HALF_RES_PASS|AT_QUARTER_RES_PASS|AT_CUBEMAP_PASS|LIGHT0_ENABLED|LIGHT0_DIRECTION|LIGHT0_ENERGY|LIGHT0_COLOR|LIGHT0_SIZE|LIGHT1_ENABLED|LIGHT1_DIRECTION|LIGHT1_ENERGY|LIGHT1_COLOR|LIGHT1_SIZE|LIGHT2_ENABLED|LIGHT2_DIRECTION|LIGHT2_ENERGY|LIGHT2_COLOR|LIGHT2_SIZE|LIGHT3_ENABLED|LIGHT3_DIRECTION|LIGHT3_ENERGY|LIGHT3_COLOR|LIGHT3_SIZE|EYEDIR|SKY_COORDS|HALF_RES_COLOR|QUARTER_RES_COLOR|WORLD_POSITION|OBJECT_POSITION|UVW|SIZE|SDF|DENSITY|MODULATE|COLOR0|COLOR1|COLOR2|COLOR3)\\b",
+      "name": "variable.language.gdshader"
+    },
+    "builtin-functions": {
+      "match": "\\b(?:radians|degrees|sin|cos|tan|asin|acos|atan|sinh|cosh|tanh|asinh|acosh|atanh|pow|exp|log|exp2|log2|sqrt|inversesqrt|abs|sign|floor|trunc|round|roundEven|ceil|fract|mod|modf|min|max|clamp|mix|step|smoothstep|isnan|isinf|floatBitsToInt|floatBitsToUint|intBitsToFloat|uintBitsToFloat|length|distance|dot|cross|normalize|reflect|refract|faceforward|matrixCompMult|outerProduct|transpose|determinant|inverse|lessThan|greaterThan|lessThanEqual|greaterThanEqual|equal|notEqual|any|all|not|textureSize|texture|textureProj|textureLod|texelFetch|textureProjLod|textureGrad|textureProjGrad|textureGather|textureQueryLod|textureQueryLevels|dFdx|dFdxCoarse|dFdxFine|dFdy|dFdyCoarse|dFdyFine|fwidth|fwidthCoarse|fwidthFine|fma|packHalf2x16|packUnorm2x16|packSnorm2x16|packUnorm4x8|packSnorm4x8|unpackHalf2x16|unpackUnorm2x16|unpackSnorm2x16|unpackUnorm4x8|unpackSnorm4x8|bitfieldExtract|bitfieldInsert|bitfieldReverse|bitCount|findLSB|findMSB|umulExtended|imulExtended|uaddCarry|usubBorrow|ldexp|frexp|texture_sdf|sdf_to_screen_uv|texture_sdf_normal|screen_uv_to_sdf|emit_subparticle)\\b(?=\\s*\\()",
+      "name": "support.function.builtin.gdshader"
+    },
+    "member-access": {
+      "patterns": [
+        {
+          "match": "(\\.)\\s*([A-Za-z_][A-Za-z0-9_]*)\\s*(?=\\()",
+          "captures": {
+            "1": {
+              "name": "punctuation.accessor.gdshader"
+            },
+            "2": {
+              "name": "entity.name.function.gdshader"
+            }
+          }
+        },
+        {
+          "match": "(\\.)\\s*([A-Za-z_][A-Za-z0-9_]*)\\b",
+          "captures": {
+            "1": {
+              "name": "punctuation.accessor.gdshader"
+            },
+            "2": {
+              "name": "variable.other.property.gdshader"
+            }
+          }
+        }
+      ]
+    },
+    "function-call": {
+      "match": "\\b([A-Za-z_][A-Za-z0-9_]*)\\s*(?=\\()",
+      "captures": {
+        "1": {
+          "name": "entity.name.function.gdshader"
+        }
+      }
+    },
+    "user-types": {
+      "comment": "user struct in a declaration: Light sun; / Light make(...)",
+      "match": "\\b[A-Za-z_][A-Za-z0-9_]*(?=\\s+[A-Za-z_][A-Za-z0-9_]*\\s*[=;,()\\[])",
+      "name": "entity.name.type.gdshader"
+    },
+    "screaming-constants": {
+      "match": "\\b[A-Z][A-Z0-9_]*[A-Z0-9]\\b",
+      "name": "constant.other.gdshader"
+    },
+    "operators": {
+      "match": "<<=|>>=|\\+\\+|--|\\+=|-=|\\*=|/=|%=|&=|\\|=|\\^=|==|!=|>=|<=|<<|>>|&&|\\|\\||\\^\\^|[-+*/%<>=!~^&|?]",
+      "name": "keyword.operator.gdshader"
+    },
+    "punctuation": {
+      "patterns": [
+        {
+          "match": "[()]",
+          "name": "punctuation.section.parens.gdshader"
+        },
+        {
+          "match": "[\\[\\]]",
+          "name": "punctuation.section.brackets.gdshader"
+        },
+        {
+          "match": "[{}]",
+          "name": "punctuation.section.braces.gdshader"
+        },
+        {
+          "match": ",",
+          "name": "punctuation.separator.comma.gdshader"
+        },
+        {
+          "match": "::?",
+          "name": "punctuation.separator.colon.gdshader"
+        },
+        {
+          "match": ";",
+          "name": "punctuation.terminator.gdshader"
+        },
+        {
+          "match": "\\.",
+          "name": "punctuation.accessor.gdshader"
+        }
+      ]
+    },
+    "variables": {
+      "match": "\\b[A-Za-z_][A-Za-z0-9_]*\\b",
+      "name": "variable.other.gdshader"
+    }
+  }
+}

@@ -1,0 +1,79 @@
+{
+  "$schema": "https://raw.githubusercontent.com/martinring/tmlanguage/master/tmlanguage.json",
+  "name": "HLSL gaps",
+  "scopeName": "injection.hlsl",
+  "comment": "R: runs after the built-in rules, so this only scopes what they leave bare",
+  "injectionSelector": "R:source.hlsl - comment - string, R:meta.cgblock - comment - string, R:meta.hlslblock - comment - string",
+  "patterns": [
+    {
+      "match": "(?<=struct\\s|class\\s|interface\\s|cbuffer\\s|tbuffer\\s)[A-Za-z_][A-Za-z0-9_]*",
+      "name": "entity.name.type.hlsl"
+    },
+    {
+      "match": "(\\.)\\s*([A-Za-z_][A-Za-z0-9_]*)\\s*(?=\\()",
+      "captures": {
+        "1": {
+          "name": "punctuation.accessor.hlsl"
+        },
+        "2": {
+          "name": "entity.name.function.hlsl"
+        }
+      }
+    },
+    {
+      "match": "(\\.)\\s*([A-Za-z_][A-Za-z0-9_]*)\\b",
+      "captures": {
+        "1": {
+          "name": "punctuation.accessor.hlsl"
+        },
+        "2": {
+          "name": "variable.other.property.hlsl"
+        }
+      }
+    },
+    {
+      "match": "\\b[A-Za-z_][A-Za-z0-9_]*(?=\\s+[A-Za-z_][A-Za-z0-9_]*\\s*[=;,:()\\[])",
+      "name": "entity.name.type.hlsl"
+    },
+    {
+      "match": "\\b[A-Z][A-Z0-9_]*[A-Z0-9]\\b",
+      "name": "constant.other.hlsl"
+    },
+    {
+      "match": "<<=|>>=|\\+\\+|--|\\+=|-=|\\*=|/=|%=|&=|\\|=|\\^=|==|!=|>=|<=|<<|>>|&&|\\|\\||\\^\\^|[-+*/%<>=!~^&|?]",
+      "name": "keyword.operator.hlsl"
+    },
+    {
+      "match": "[()]",
+      "name": "punctuation.section.parens.hlsl"
+    },
+    {
+      "match": "[\\[\\]]",
+      "name": "punctuation.section.brackets.hlsl"
+    },
+    {
+      "match": "[{}]",
+      "name": "punctuation.section.braces.hlsl"
+    },
+    {
+      "match": ",",
+      "name": "punctuation.separator.comma.hlsl"
+    },
+    {
+      "match": "::?",
+      "name": "punctuation.separator.colon.hlsl"
+    },
+    {
+      "match": ";",
+      "name": "punctuation.terminator.hlsl"
+    },
+    {
+      "match": "\\.",
+      "name": "punctuation.accessor.hlsl"
+    },
+    {
+      "match": "\\b[A-Za-z_][A-Za-z0-9_]*\\b",
+      "name": "variable.other.hlsl"
+    }
+  ]
+}

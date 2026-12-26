@@ -518,6 +518,69 @@
       "settings": { "foreground": "#8b8f99", "fontStyle": "italic" }
     },
 
+    // shaders (gdshader, glsl, wgsl, metal, hlsl, shaderlab)
+    {
+      "name": "Shader Builtin Variables and Semantics",
+      "scope": [
+        "variable.language.gdshader",
+        "variable.language.glsl",
+        "variable.language.wgsl",
+        "support.variable.semantic",
+        "source.shaderlab support.variable"
+      ],
+      "settings": { "foreground": "#FFC000" }
+    },
+    {
+      "name": "Shader Character Escapes",
+      "scope": [
+        "constant.character.escape.gdshader",
+        "constant.character.escape.glsl",
+        "constant.character.escape.metal",
+        "constant.character.escape.hlsl",
+        "constant.character.escape.gdresource"
+      ],
+      "settings": { "foreground": "#FFC000" }
+    },
+    {
+      "name": "Shader Doc Comments",
+      "scope": [
+        "comment.block.documentation.gdshader",
+        "comment.block.documentation.glsl",
+        "comment.block.documentation.wgsl",
+        "comment.block.documentation.metal"
+      ],
+      "settings": { "foreground": "#8b8f99", "fontStyle": "italic" }
+    },
+    {
+      "name": "HLSL Resource Types",
+      "scope": [
+        "support.type.object",
+        "support.type.sampler",
+        "support.type.texture",
+        "support.type.fx",
+        "support.type.other.hlsl",
+        "support.type.basic.shaderlab"
+      ],
+      "settings": { "foreground": "#b38cce" }
+    },
+    {
+      "name": "HLSL and ShaderLab State Values",
+      "scope": [
+        "support.constant.property-value.fx",
+        "source.shaderlab support.constant",
+        "support.type.propertyname.shaderlab",
+        "support.type.attributename.shaderlab"
+      ],
+      "settings": { "foreground": "#a4c1ff" }
+    },
+
+    // godot scenes and resources
+    {
+      "name": "Godot Resource String Prefixes",
+      "scope": "storage.type.string.gdresource",
+      "settings": { "foreground": "#d78787" }
+    },
+
     {
       "name": "Java Keywords",
       "scope": ["keyword.control.java", "storage.modifier.java", "storage.type.java"],

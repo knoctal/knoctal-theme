@@ -1,0 +1,355 @@
+{
+  "$schema": "https://raw.githubusercontent.com/martinring/tmlanguage/master/tmlanguage.json",
+  "name": "Godot Resource",
+  "scopeName": "source.gdresource",
+  "fileTypes": [
+    "tscn",
+    "tres",
+    "escn",
+    "godot",
+    "import",
+    "remap",
+    "gdextension",
+    "gdns",
+    "gdnlib",
+    "uid"
+  ],
+  "patterns": [
+    {
+      "include": "#comments"
+    },
+    {
+      "include": "#embedded-code"
+    },
+    {
+      "include": "#headers"
+    },
+    {
+      "include": "#keys"
+    },
+    {
+      "include": "#uid"
+    },
+    {
+      "include": "#values"
+    }
+  ],
+  "repository": {
+    "comments": {
+      "match": ";.*$",
+      "name": "comment.line.semicolon.gdresource"
+    },
+    "embedded-code": {
+      "patterns": [
+        {
+          "comment": "Shader sub-resource",
+          "name": "meta.embedded.block.gdshader",
+          "begin": "^\\s*(code)\\s*(=)\\s*(\")",
+          "beginCaptures": {
+            "1": {
+              "name": "variable.other.property.gdresource"
+            },
+            "2": {
+              "name": "keyword.operator.assignment.gdresource"
+            },
+            "3": {
+              "name": "string.quoted.double.gdresource punctuation.definition.string.begin.gdresource"
+            }
+          },
+          "end": "(\")",
+          "endCaptures": {
+            "1": {
+              "name": "string.quoted.double.gdresource punctuation.definition.string.end.gdresource"
+            }
+          },
+          "patterns": [
+            {
+              "comment": "an unescaped quote always closes the block, even in a comment",
+              "match": "//(?:\\\\.|[^\"\\\\])*",
+              "name": "comment.line.gdshader"
+            },
+            {
+              "name": "string.quoted.triple.gdshader",
+              "begin": "(?:\\\\\"){3}",
+              "end": "(?:\\\\\"){3}|(?<!\\\\)(?=\")",
+              "patterns": [
+                {
+                  "match": "\\\\\\\\.",
+                  "name": "constant.character.escape.gdshader"
+                }
+              ]
+            },
+            {
+              "name": "string.quoted.double.gdshader",
+              "begin": "\\\\\"",
+              "end": "\\\\\"|(?<!\\\\)(?=\")|(?=$)",
+              "patterns": [
+                {
+                  "match": "\\\\\\\\.",
+                  "name": "constant.character.escape.gdshader"
+                }
+              ]
+            },
+            {
+              "match": "\\\\\\\\",
+              "name": "constant.character.escape.gdresource"
+            },
+            {
+              "include": "source.gdshader"
+            }
+          ]
+        },
+        {
+          "comment": "built-in GDScript",
+          "name": "meta.embedded.block.gdscript",
+          "begin": "^\\s*(script/source)\\s*(=)\\s*(\")",
+          "beginCaptures": {
+            "1": {
+              "name": "variable.other.property.gdresource"
+            },
+            "2": {
+              "name": "keyword.operator.assignment.gdresource"
+            },
+            "3": {
+              "name": "string.quoted.double.gdresource punctuation.definition.string.begin.gdresource"
+            }
+          },
+          "end": "(\")",
+          "endCaptures": {
+            "1": {
+              "name": "string.quoted.double.gdresource punctuation.definition.string.end.gdresource"
+            }
+          },
+          "patterns": [
+            {
+              "comment": "an unescaped quote always closes the block, even in a comment",
+              "match": "#(?:\\\\.|[^\"\\\\])*",
+              "name": "comment.line.gdscript"
+            },
+            {
+              "name": "string.quoted.triple.gdscript",
+              "begin": "(?:\\\\\"){3}",
+              "end": "(?:\\\\\"){3}|(?<!\\\\)(?=\")",
+              "patterns": [
+                {
+                  "match": "\\\\\\\\.",
+                  "name": "constant.character.escape.gdscript"
+                }
+              ]
+            },
+            {
+              "name": "string.quoted.double.gdscript",
+              "begin": "\\\\\"",
+              "end": "\\\\\"|(?<!\\\\)(?=\")|(?=$)",
+              "patterns": [
+                {
+                  "match": "\\\\\\\\.",
+                  "name": "constant.character.escape.gdscript"
+                }
+              ]
+            },
+            {
+              "match": "\\\\\\\\",
+              "name": "constant.character.escape.gdresource"
+            },
+            {
+              "include": "source.gdscript"
+            }
+          ]
+        }
+      ]
+    },
+    "headers": {
+      "comment": "[node name=\"Player\" type=\"CharacterBody2D\"] / [application]",
+      "begin": "^\\s*(\\[)\\s*([A-Za-z_][^\\]=\\\"]*?)(?=\\s+[A-Za-z_][A-Za-z0-9_]*\\s*=|\\s*\\])",
+      "beginCaptures": {
+        "1": {
+          "name": "punctuation.section.brackets.gdresource"
+        },
+        "2": {
+          "name": "entity.name.tag.section.gdresource"
+        }
+      },
+      "end": "(\\])",
+      "endCaptures": {
+        "1": {
+          "name": "punctuation.section.brackets.gdresource"
+        }
+      },
+      "patterns": [
+        {
+          "match": "\\b(type|script_class)\\s*(=)\\s*(\")([^\"]*)(\")",
+          "captures": {
+            "1": {
+              "name": "entity.other.attribute-name.gdresource"
+            },
+            "2": {
+              "name": "keyword.operator.assignment.gdresource"
+            },
+            "3": {
+              "name": "string.quoted.double.gdresource punctuation.definition.string.begin.gdresource"
+            },
+            "4": {
+              "name": "entity.name.type.class.gdresource"
+            },
+            "5": {
+              "name": "string.quoted.double.gdresource punctuation.definition.string.end.gdresource"
+            }
+          }
+        },
+        {
+          "match": "\\b([A-Za-z_][A-Za-z0-9_]*)\\s*(=)",
+          "captures": {
+            "1": {
+              "name": "entity.other.attribute-name.gdresource"
+            },
+            "2": {
+              "name": "keyword.operator.assignment.gdresource"
+            }
+          }
+        },
+        {
+          "include": "#values"
+        }
+      ]
+    },
+    "keys": {
+      "comment": "shader_parameter/tint = ...",
+      "match": "^\\s*(\"(?:\\\\.|[^\"\\\\])*\"|[^\\s\\[\\]{}()\";=,][^\\[\\]{}()\";=]*?)\\s*(=)",
+      "captures": {
+        "1": {
+          "name": "variable.other.property.gdresource"
+        },
+        "2": {
+          "name": "keyword.operator.assignment.gdresource"
+        }
+      }
+    },
+    "uid": {
+      "match": "^\\s*uid://\\w+",
+      "name": "string.unquoted.uid.gdresource"
+    },
+    "values": {
+      "patterns": [
+        {
+          "include": "#comments"
+        },
+        {
+          "include": "#strings"
+        },
+        {
+          "include": "#arrays"
+        },
+        {
+          "include": "#dictionaries"
+        },
+        {
+          "match": "\\b(?:true|false|null|nil|inf|inf_neg|nan)\\b",
+          "name": "constant.language.gdresource"
+        },
+        {
+          "match": "#[0-9A-Fa-f]{3,8}\\b",
+          "name": "constant.other.color.gdresource"
+        },
+        {
+          "match": "-?(?:\\b[0-9]+(?:\\.[0-9]*)?|\\.[0-9]+)(?:[eE][+-]?[0-9]+)?",
+          "name": "constant.numeric.gdresource"
+        },
+        {
+          "match": "\\b(?:ExtResource|SubResource|Resource)\\b(?=\\s*\\()",
+          "name": "support.function.builtin.gdresource"
+        },
+        {
+          "match": "\\b[A-Za-z_][A-Za-z0-9_]*\\b(?=\\s*[(\\[])",
+          "name": "support.class.gdresource"
+        },
+        {
+          "match": "\\b[A-Z][A-Za-z0-9_]*\\b",
+          "name": "entity.name.type.gdresource"
+        },
+        {
+          "include": "#punctuation"
+        }
+      ]
+    },
+    "strings": {
+      "comment": "multi-line; also &\"StringName\" and ^\"NodePath\"",
+      "name": "string.quoted.double.gdresource",
+      "begin": "([&^@])?(\")",
+      "beginCaptures": {
+        "1": {
+          "name": "storage.type.string.gdresource"
+        },
+        "2": {
+          "name": "punctuation.definition.string.begin.gdresource"
+        }
+      },
+      "end": "(\")",
+      "endCaptures": {
+        "1": {
+          "name": "punctuation.definition.string.end.gdresource"
+        }
+      },
+      "patterns": [
+        {
+          "match": "\\\\(?:u[0-9A-Fa-f]{4}|U[0-9A-Fa-f]{6}|.)",
+          "name": "constant.character.escape.gdresource"
+        }
+      ]
+    },
+    "arrays": {
+      "begin": "(\\[)",
+      "beginCaptures": {
+        "1": {
+          "name": "punctuation.section.brackets.gdresource"
+        }
+      },
+      "end": "(\\])",
+      "endCaptures": {
+        "1": {
+          "name": "punctuation.section.brackets.gdresource"
+        }
+      },
+      "patterns": [
+        {
+          "include": "#values"
+        }
+      ]
+    },
+    "dictionaries": {
+      "begin": "(\\{)",
+      "beginCaptures": {
+        "1": {
+          "name": "punctuation.section.braces.gdresource"
+        }
+      },
+      "end": "(\\})",
+      "endCaptures": {
+        "1": {
+          "name": "punctuation.section.braces.gdresource"
+        }
+      },
+      "patterns": [
+        {
+          "include": "#values"
+        }
+      ]
+    },
+    "punctuation": {
+      "patterns": [
+        {
+          "match": "[()]",
+          "name": "punctuation.section.parens.gdresource"
+        },
+        {
+          "match": ",",
+          "name": "punctuation.separator.comma.gdresource"
+        },
+        {
+          "match": ":",
+          "name": "punctuation.separator.colon.gdresource"
+        }
+      ]
+    }
+  }
+}

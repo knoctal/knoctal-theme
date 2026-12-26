@@ -1,0 +1,593 @@
+{
+  "$schema": "https://raw.githubusercontent.com/martinring/tmlanguage/master/tmlanguage.json",
+  "name": "WGSL",
+  "scopeName": "source.wgsl",
+  "fileTypes": [
+    "wgsl"
+  ],
+  "patterns": [
+    {
+      "include": "#comments"
+    },
+    {
+      "include": "#preprocessor"
+    },
+    {
+      "include": "#strings"
+    },
+    {
+      "include": "#attributes"
+    },
+    {
+      "include": "#directives"
+    },
+    {
+      "include": "#declarations"
+    },
+    {
+      "include": "#keywords"
+    },
+    {
+      "include": "#constants"
+    },
+    {
+      "include": "#templates"
+    },
+    {
+      "include": "#types"
+    },
+    {
+      "include": "#builtin-functions"
+    },
+    {
+      "include": "#numbers"
+    },
+    {
+      "include": "#member-access"
+    },
+    {
+      "include": "#namespaces"
+    },
+    {
+      "include": "#annotated-types"
+    },
+    {
+      "include": "#screaming-constants"
+    },
+    {
+      "include": "#user-types"
+    },
+    {
+      "include": "#function-call"
+    },
+    {
+      "include": "#operators"
+    },
+    {
+      "include": "#punctuation"
+    },
+    {
+      "include": "#variables"
+    }
+  ],
+  "repository": {
+    "comments": {
+      "patterns": [
+        {
+          "name": "comment.block.documentation.wgsl",
+          "begin": "/\\*\\*(?![*/])",
+          "end": "\\*/",
+          "patterns": [
+            {
+              "include": "#block-comment"
+            }
+          ]
+        },
+        {
+          "name": "comment.block.wgsl",
+          "begin": "/\\*",
+          "end": "\\*/",
+          "patterns": [
+            {
+              "include": "#block-comment"
+            }
+          ]
+        },
+        {
+          "match": "//.*$",
+          "name": "comment.line.double-slash.wgsl"
+        }
+      ]
+    },
+    "block-comment": {
+      "name": "comment.block.wgsl",
+      "begin": "/\\*",
+      "end": "\\*/",
+      "patterns": [
+        {
+          "include": "#block-comment"
+        }
+      ]
+    },
+    "preprocessor": {
+      "patterns": [
+        {
+          "match": "^\\s*(#(?:ifdef|ifndef|define))\\s+([A-Za-z_][A-Za-z0-9_]*)",
+          "captures": {
+            "1": {
+              "name": "keyword.control.directive.wgsl"
+            },
+            "2": {
+              "name": "entity.name.function.preprocessor.wgsl"
+            }
+          }
+        },
+        {
+          "comment": "naga_oil (Bevy): #import bevy_pbr::forward_io::VertexOutput",
+          "match": "^\\s*(#(?:import|define_import_path|if|else|endif))\\b",
+          "captures": {
+            "1": {
+              "name": "keyword.control.directive.wgsl"
+            }
+          }
+        },
+        {
+          "match": "(#\\{)([A-Za-z_][A-Za-z0-9_]*)(\\})",
+          "captures": {
+            "1": {
+              "name": "keyword.control.directive.wgsl"
+            },
+            "2": {
+              "name": "constant.other.wgsl"
+            },
+            "3": {
+              "name": "keyword.control.directive.wgsl"
+            }
+          }
+        }
+      ]
+    },
+    "strings": {
+      "patterns": [
+        {
+          "name": "string.quoted.double.wgsl",
+          "begin": "\"",
+          "end": "\"|(?=$)",
+          "patterns": [
+            {
+              "match": "\\\\.",
+              "name": "constant.character.escape.wgsl"
+            }
+          ]
+        }
+      ]
+    },
+    "attributes": {
+      "patterns": [
+        {
+          "match": "(@\\s*builtin)\\s*(\\()\\s*([A-Za-z_][A-Za-z0-9_]*)\\s*(,?)\\s*(\\))",
+          "captures": {
+            "1": {
+              "name": "entity.other.attribute.wgsl"
+            },
+            "2": {
+              "name": "punctuation.section.parens.wgsl"
+            },
+            "3": {
+              "name": "variable.language.wgsl"
+            },
+            "4": {
+              "name": "punctuation.separator.comma.wgsl"
+            },
+            "5": {
+              "name": "punctuation.section.parens.wgsl"
+            }
+          }
+        },
+        {
+          "begin": "(@\\s*(?:interpolate|diagnostic))\\s*(\\()",
+          "beginCaptures": {
+            "1": {
+              "name": "entity.other.attribute.wgsl"
+            },
+            "2": {
+              "name": "punctuation.section.parens.wgsl"
+            }
+          },
+          "end": "(\\))",
+          "endCaptures": {
+            "1": {
+              "name": "punctuation.section.parens.wgsl"
+            }
+          },
+          "patterns": [
+            {
+              "include": "#comments"
+            },
+            {
+              "include": "#numbers"
+            },
+            {
+              "match": "\\b[A-Za-z_][A-Za-z0-9_]*\\b",
+              "name": "constant.other.wgsl"
+            },
+            {
+              "include": "#operators"
+            },
+            {
+              "include": "#punctuation"
+            }
+          ]
+        },
+        {
+          "match": "@\\s*[A-Za-z_][A-Za-z0-9_]*",
+          "name": "entity.other.attribute.wgsl"
+        }
+      ]
+    },
+    "directives": {
+      "begin": "\\b(enable|requires|diagnostic)\\b",
+      "beginCaptures": {
+        "1": {
+          "name": "keyword.declaration.wgsl"
+        }
+      },
+      "end": "(;)|(?=\\})",
+      "endCaptures": {
+        "1": {
+          "name": "punctuation.terminator.wgsl"
+        }
+      },
+      "patterns": [
+        {
+          "include": "#comments"
+        },
+        {
+          "include": "#numbers"
+        },
+        {
+          "match": "\\b[A-Za-z_][A-Za-z0-9_]*\\b",
+          "name": "constant.other.wgsl"
+        },
+        {
+          "include": "#operators"
+        },
+        {
+          "include": "#punctuation"
+        }
+      ]
+    },
+    "declarations": {
+      "patterns": [
+        {
+          "match": "\\b(fn)\\s+([A-Za-z_][A-Za-z0-9_]*)",
+          "captures": {
+            "1": {
+              "name": "keyword.declaration.wgsl"
+            },
+            "2": {
+              "name": "entity.name.function.wgsl"
+            }
+          }
+        },
+        {
+          "match": "\\b(alias)\\s+([A-Za-z_][A-Za-z0-9_]*)",
+          "captures": {
+            "1": {
+              "name": "keyword.declaration.wgsl"
+            },
+            "2": {
+              "name": "entity.name.type.alias.wgsl"
+            }
+          }
+        },
+        {
+          "begin": "\\b(struct)\\s+([A-Za-z_][A-Za-z0-9_]*)",
+          "beginCaptures": {
+            "1": {
+              "name": "keyword.declaration.wgsl"
+            },
+            "2": {
+              "name": "entity.name.type.struct.wgsl"
+            }
+          },
+          "end": "(?<=\\})",
+          "patterns": [
+            {
+              "include": "#comments"
+            },
+            {
+              "begin": "(\\{)",
+              "beginCaptures": {
+                "1": {
+                  "name": "punctuation.section.braces.wgsl"
+                }
+              },
+              "end": "(\\})",
+              "endCaptures": {
+                "1": {
+                  "name": "punctuation.section.braces.wgsl"
+                }
+              },
+              "patterns": [
+                {
+                  "match": "\\b[A-Za-z_][A-Za-z0-9_]*(?=\\s*:(?!:))",
+                  "name": "variable.other.property.wgsl"
+                },
+                {
+                  "include": "$self"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "keywords": {
+      "patterns": [
+        {
+          "match": "\\b(?:break|case|continue|continuing|default|discard|else|for|if|loop|return|switch|while|const_assert)\\b",
+          "name": "keyword.control.wgsl"
+        },
+        {
+          "begin": "\\b(var)\\s*(<)",
+          "beginCaptures": {
+            "1": {
+              "name": "keyword.declaration.wgsl"
+            },
+            "2": {
+              "name": "punctuation.definition.typeparameters.wgsl"
+            }
+          },
+          "end": "(>)|(?=[;{}])",
+          "endCaptures": {
+            "1": {
+              "name": "punctuation.definition.typeparameters.wgsl"
+            }
+          },
+          "patterns": [
+            {
+              "include": "#template-arguments"
+            },
+            {
+              "include": "$self"
+            }
+          ]
+        },
+        {
+          "match": "\\b(?:alias|const|fn|let|override|struct|var)\\b",
+          "name": "keyword.declaration.wgsl"
+        }
+      ]
+    },
+    "constants": {
+      "match": "\\b(?:true|false)\\b",
+      "name": "constant.language.wgsl"
+    },
+    "templates": {
+      "patterns": [
+        {
+          "begin": "(\\b(?:bool|[iuf](?:16|32|64)|vec[234][iufh]?|mat[234]x[234][fh]?|array|atomic|ptr|binding_array|buffer)\\b)\\s*(<)",
+          "beginCaptures": {
+            "1": {
+              "name": "storage.type.wgsl"
+            },
+            "2": {
+              "name": "punctuation.definition.typeparameters.wgsl"
+            }
+          },
+          "end": "(>)|(?=[;{}])",
+          "endCaptures": {
+            "1": {
+              "name": "punctuation.definition.typeparameters.wgsl"
+            }
+          },
+          "patterns": [
+            {
+              "include": "#template-arguments"
+            },
+            {
+              "include": "$self"
+            }
+          ]
+        },
+        {
+          "begin": "(\\b(?:texture_(?:1d|2d|2d_array|3d|cube|cube_array|multisampled_2d|external)|texture_storage_(?:1d|2d|2d_array|3d)|texture_depth_(?:2d|2d_array|cube|cube_array|multisampled_2d)|sampler(?:_comparison)?)\\b)\\s*(<)",
+          "beginCaptures": {
+            "1": {
+              "name": "support.class.texture.wgsl"
+            },
+            "2": {
+              "name": "punctuation.definition.typeparameters.wgsl"
+            }
+          },
+          "end": "(>)|(?=[;{}])",
+          "endCaptures": {
+            "1": {
+              "name": "punctuation.definition.typeparameters.wgsl"
+            }
+          },
+          "patterns": [
+            {
+              "include": "#template-arguments"
+            },
+            {
+              "include": "$self"
+            }
+          ]
+        },
+        {
+          "begin": "\\b(bitcast|bufferView|bufferArrayView)\\s*(<)",
+          "beginCaptures": {
+            "1": {
+              "name": "support.function.builtin.wgsl"
+            },
+            "2": {
+              "name": "punctuation.definition.typeparameters.wgsl"
+            }
+          },
+          "end": "(>)|(?=[;{}])",
+          "endCaptures": {
+            "1": {
+              "name": "punctuation.definition.typeparameters.wgsl"
+            }
+          },
+          "patterns": [
+            {
+              "include": "#template-arguments"
+            },
+            {
+              "include": "$self"
+            }
+          ]
+        }
+      ]
+    },
+    "template-arguments": {
+      "patterns": [
+        {
+          "match": "\\b(?:function|private|workgroup|uniform|storage|push_constant|read|write|read_write)\\b",
+          "name": "storage.modifier.wgsl"
+        },
+        {
+          "match": "\\b(?:rgba8unorm|rgba8snorm|rgba8uint|rgba8sint|rgba16unorm|rgba16snorm|rgba16uint|rgba16sint|rgba16float|rg8unorm|rg8snorm|rg8uint|rg8sint|rg16unorm|rg16snorm|rg16uint|rg16sint|rg16float|r32uint|r32sint|r32float|rg32uint|rg32sint|rg32float|rgba32uint|rgba32sint|rgba32float|bgra8unorm|r8unorm|r8snorm|r8uint|r8sint|r16unorm|r16snorm|r16uint|r16sint|r16float|rgb10a2unorm|rgb10a2uint|rg11b10ufloat)\\b",
+          "name": "constant.other.texel-format.wgsl"
+        }
+      ]
+    },
+    "types": {
+      "patterns": [
+        {
+          "match": "\\b(?:texture_(?:1d|2d|2d_array|3d|cube|cube_array|multisampled_2d|external)|texture_storage_(?:1d|2d|2d_array|3d)|texture_depth_(?:2d|2d_array|cube|cube_array|multisampled_2d)|sampler(?:_comparison)?)\\b",
+          "name": "support.class.texture.wgsl"
+        },
+        {
+          "match": "\\b(?:bool|[iuf](?:16|32|64)|vec[234][iufh]?|mat[234]x[234][fh]?|array(?=\\s*\\())\\b",
+          "name": "storage.type.wgsl"
+        }
+      ]
+    },
+    "builtin-functions": {
+      "match": "\\b(?:all|any|select|arrayLength|abs|acos|acosh|asin|asinh|atan|atanh|atan2|ceil|clamp|cos|cosh|countLeadingZeros|countOneBits|countTrailingZeros|cross|degrees|determinant|distance|dot|dot4U8Packed|dot4I8Packed|exp|exp2|extractBits|faceForward|firstLeadingBit|firstTrailingBit|floor|fma|fract|frexp|insertBits|inverseSqrt|ldexp|length|log|log2|max|min|mix|modf|normalize|pow|quantizeToF16|radians|reflect|refract|reverseBits|round|saturate|sign|sin|sinh|smoothstep|sqrt|step|tan|tanh|transpose|trunc|dpdx|dpdxCoarse|dpdxFine|dpdy|dpdyCoarse|dpdyFine|fwidth|fwidthCoarse|fwidthFine|textureDimensions|textureGather|textureGatherCompare|textureLoad|textureNumLayers|textureNumLevels|textureNumSamples|textureSample|textureSampleBias|textureSampleCompare|textureSampleCompareLevel|textureSampleGrad|textureSampleLevel|textureSampleBaseClampToEdge|textureStore|atomicLoad|atomicStore|atomicAdd|atomicSub|atomicMax|atomicMin|atomicAnd|atomicOr|atomicXor|atomicExchange|atomicCompareExchangeWeak|atomicStoreMin|atomicStoreMax|pack4x8snorm|pack4x8unorm|pack4xI8|pack4xU8|pack4xI8Clamp|pack4xU8Clamp|pack2x16snorm|pack2x16unorm|pack2x16float|unpack4x8snorm|unpack4x8unorm|unpack4xI8|unpack4xU8|unpack2x16snorm|unpack2x16unorm|unpack2x16float|storageBarrier|textureBarrier|workgroupBarrier|workgroupUniformLoad|subgroupAdd|subgroupExclusiveAdd|subgroupInclusiveAdd|subgroupAll|subgroupAnd|subgroupAny|subgroupBallot|subgroupBroadcast|subgroupBroadcastFirst|subgroupElect|subgroupMax|subgroupMin|subgroupMul|subgroupExclusiveMul|subgroupInclusiveMul|subgroupOr|subgroupShuffle|subgroupShuffleDown|subgroupShuffleUp|subgroupShuffleXor|subgroupXor|quadBroadcast|quadSwapDiagonal|quadSwapX|quadSwapY|bufferView|bufferArrayView|bufferLength)\\b(?=\\s*\\()",
+      "name": "support.function.builtin.wgsl"
+    },
+    "numbers": {
+      "patterns": [
+        {
+          "match": "\\b0[xX](?:[0-9A-Fa-f]+\\.?[0-9A-Fa-f]*|\\.[0-9A-Fa-f]+)(?:[pP][+-]?[0-9]+[fh]?)?[iu]?\\b",
+          "name": "constant.numeric.hex.wgsl"
+        },
+        {
+          "match": "(?:\\b[0-9]+\\.[0-9]*|(?<![A-Za-z0-9_])\\.[0-9]+)(?:[eE][+-]?[0-9]+)?(?:(?:[fh])\\b)?",
+          "name": "constant.numeric.float.wgsl"
+        },
+        {
+          "match": "\\b[0-9]+(?:[eE][+-]?[0-9]+(?:[fh])?|[fh])\\b",
+          "name": "constant.numeric.float.wgsl"
+        },
+        {
+          "match": "\\b[0-9]+(?:[iu])?\\b",
+          "name": "constant.numeric.wgsl"
+        }
+      ]
+    },
+    "member-access": {
+      "patterns": [
+        {
+          "match": "(\\.)\\s*([A-Za-z_][A-Za-z0-9_]*)\\s*(?=\\()",
+          "captures": {
+            "1": {
+              "name": "punctuation.accessor.wgsl"
+            },
+            "2": {
+              "name": "entity.name.function.wgsl"
+            }
+          }
+        },
+        {
+          "match": "(\\.)\\s*([A-Za-z_][A-Za-z0-9_]*)\\b",
+          "captures": {
+            "1": {
+              "name": "punctuation.accessor.wgsl"
+            },
+            "2": {
+              "name": "variable.other.property.wgsl"
+            }
+          }
+        }
+      ]
+    },
+    "namespaces": {
+      "match": "\\b([A-Za-z_][A-Za-z0-9_]*)(::)",
+      "captures": {
+        "1": {
+          "name": "entity.name.namespace.wgsl"
+        },
+        "2": {
+          "name": "punctuation.separator.colon.wgsl"
+        }
+      }
+    },
+    "annotated-types": {
+      "comment": "name: Type and -> Type",
+      "match": "(?<=[^:]:\\s|[^:]:|->\\s|->)\\b[A-Za-z_][A-Za-z0-9_]*\\b",
+      "name": "entity.name.type.wgsl"
+    },
+    "user-types": {
+      "match": "\\b[A-Z][A-Za-z0-9_]*[a-z][A-Za-z0-9_]*\\b",
+      "name": "entity.name.type.wgsl"
+    },
+    "function-call": {
+      "match": "\\b([A-Za-z_][A-Za-z0-9_]*)\\s*(?=\\()",
+      "captures": {
+        "1": {
+          "name": "entity.name.function.wgsl"
+        }
+      }
+    },
+    "screaming-constants": {
+      "match": "\\b[A-Z][A-Z0-9_]*[A-Z0-9]\\b",
+      "name": "constant.other.wgsl"
+    },
+    "punctuation": {
+      "patterns": [
+        {
+          "match": "[()]",
+          "name": "punctuation.section.parens.wgsl"
+        },
+        {
+          "match": "[\\[\\]]",
+          "name": "punctuation.section.brackets.wgsl"
+        },
+        {
+          "match": "[{}]",
+          "name": "punctuation.section.braces.wgsl"
+        },
+        {
+          "match": ",",
+          "name": "punctuation.separator.comma.wgsl"
+        },
+        {
+          "match": "::?",
+          "name": "punctuation.separator.colon.wgsl"
+        },
+        {
+          "match": ";",
+          "name": "punctuation.terminator.wgsl"
+        },
+        {
+          "match": "\\.",
+          "name": "punctuation.accessor.wgsl"
+        }
+      ]
+    },
+    "variables": {
+      "match": "\\b[A-Za-z_][A-Za-z0-9_]*\\b",
+      "name": "variable.other.wgsl"
+    },
+    "operators": {
+      "match": "->|<<=|>>=|\\+\\+|--|\\+=|-=|\\*=|/=|%=|&=|\\|=|\\^=|==|!=|>=|<=|<<|>>|&&|\\|\\||\\^\\^|[-+*/%<>=!~^&|?]",
+      "name": "keyword.operator.wgsl"
+    }
+  }
+}

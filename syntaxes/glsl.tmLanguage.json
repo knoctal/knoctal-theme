@@ -1,0 +1,442 @@
+{
+  "$schema": "https://raw.githubusercontent.com/martinring/tmlanguage/master/tmlanguage.json",
+  "name": "GLSL",
+  "scopeName": "source.glsl",
+  "fileTypes": [
+    "glsl",
+    "vert",
+    "frag",
+    "geom",
+    "comp",
+    "tesc",
+    "tese"
+  ],
+  "patterns": [
+    {
+      "include": "#comments"
+    },
+    {
+      "include": "#preprocessor"
+    },
+    {
+      "include": "#strings"
+    },
+    {
+      "include": "#layout"
+    },
+    {
+      "include": "#declarations"
+    },
+    {
+      "include": "#keywords"
+    },
+    {
+      "include": "#constants"
+    },
+    {
+      "include": "#builtin-functions"
+    },
+    {
+      "include": "#types"
+    },
+    {
+      "include": "#numbers"
+    },
+    {
+      "include": "#member-access"
+    },
+    {
+      "include": "#builtin-variables"
+    },
+    {
+      "include": "#function-call"
+    },
+    {
+      "include": "#user-types"
+    },
+    {
+      "include": "#screaming-constants"
+    },
+    {
+      "include": "#operators"
+    },
+    {
+      "include": "#punctuation"
+    },
+    {
+      "include": "#variables"
+    }
+  ],
+  "repository": {
+    "comments": {
+      "patterns": [
+        {
+          "name": "comment.block.documentation.glsl",
+          "begin": "/\\*\\*(?![*/])",
+          "end": "\\*/",
+          "patterns": []
+        },
+        {
+          "name": "comment.block.glsl",
+          "begin": "/\\*",
+          "end": "\\*/",
+          "patterns": []
+        },
+        {
+          "match": "//.*$",
+          "name": "comment.line.double-slash.glsl"
+        }
+      ]
+    },
+    "preprocessor": {
+      "patterns": [
+        {
+          "match": "^\\s*(#\\s*define)\\s+([A-Za-z_][A-Za-z0-9_]*)",
+          "captures": {
+            "1": {
+              "name": "keyword.control.directive.glsl"
+            },
+            "2": {
+              "name": "entity.name.function.preprocessor.glsl"
+            }
+          }
+        },
+        {
+          "match": "^\\s*(#\\s*(?:undef|ifdef|ifndef))\\s+([A-Za-z_][A-Za-z0-9_]*)",
+          "captures": {
+            "1": {
+              "name": "keyword.control.directive.glsl"
+            },
+            "2": {
+              "name": "entity.name.function.preprocessor.glsl"
+            }
+          }
+        },
+        {
+          "match": "^\\s*(#\\s*include)\\s*(<[^>]*>)",
+          "captures": {
+            "1": {
+              "name": "keyword.control.directive.glsl"
+            },
+            "2": {
+              "name": "string.quoted.other.lt-gt.include.glsl"
+            }
+          }
+        },
+        {
+          "match": "^\\s*(#\\s*error)\\b(.*)$",
+          "captures": {
+            "1": {
+              "name": "keyword.control.directive.glsl"
+            },
+            "2": {
+              "name": "string.unquoted.error.glsl"
+            }
+          }
+        },
+        {
+          "comment": "Godot stage headers: #[compute]",
+          "match": "^\\s*#\\[[A-Za-z_]+\\]",
+          "name": "keyword.control.directive.glsl"
+        },
+        {
+          "match": "^\\s*(#\\s*version)\\s+([0-9]+)(?:\\s+(core|compatibility|es))?",
+          "captures": {
+            "1": {
+              "name": "keyword.control.directive.glsl"
+            },
+            "2": {
+              "name": "constant.numeric.glsl"
+            },
+            "3": {
+              "name": "constant.other.profile.glsl"
+            }
+          }
+        },
+        {
+          "match": "^\\s*(#\\s*extension)\\s+([A-Za-z_][A-Za-z0-9_]*)\\s*(:)\\s*(require|enable|warn|disable)?",
+          "captures": {
+            "1": {
+              "name": "keyword.control.directive.glsl"
+            },
+            "2": {
+              "name": "entity.name.namespace.extension.glsl"
+            },
+            "3": {
+              "name": "punctuation.separator.colon.glsl"
+            },
+            "4": {
+              "name": "constant.other.behavior.glsl"
+            }
+          }
+        },
+        {
+          "match": "^\\s*(#\\s*(?:define|undef|ifdef|ifndef|if|elif|else|endif|include|pragma|error|line|version|extension))\\b",
+          "captures": {
+            "1": {
+              "name": "keyword.control.directive.glsl"
+            }
+          }
+        },
+        {
+          "match": "\\bdefined\\b",
+          "name": "keyword.control.directive.glsl"
+        },
+        {
+          "match": "##?",
+          "name": "keyword.operator.preprocessor.glsl"
+        },
+        {
+          "match": "\\\\$",
+          "name": "punctuation.separator.continuation.glsl"
+        }
+      ]
+    },
+    "strings": {
+      "patterns": [
+        {
+          "name": "string.quoted.double.glsl",
+          "begin": "\"",
+          "end": "\"|(?=$)",
+          "patterns": [
+            {
+              "match": "\\\\.",
+              "name": "constant.character.escape.glsl"
+            }
+          ]
+        },
+        {
+          "comment": "glslify: require('glsl-noise/simplex/2d')",
+          "match": "'[^'\\n]*'",
+          "name": "string.quoted.single.glsl"
+        }
+      ]
+    },
+    "layout": {
+      "begin": "\\b(layout)\\s*(\\()",
+      "beginCaptures": {
+        "1": {
+          "name": "storage.modifier.glsl"
+        },
+        "2": {
+          "name": "punctuation.section.parens.glsl"
+        }
+      },
+      "end": "(\\))",
+      "endCaptures": {
+        "1": {
+          "name": "punctuation.section.parens.glsl"
+        }
+      },
+      "patterns": [
+        {
+          "include": "#comments"
+        },
+        {
+          "include": "#numbers"
+        },
+        {
+          "include": "#screaming-constants"
+        },
+        {
+          "match": "\\b[A-Za-z_][A-Za-z0-9_]*\\b",
+          "name": "entity.other.attribute.layout.glsl"
+        },
+        {
+          "include": "#operators"
+        },
+        {
+          "include": "#punctuation"
+        }
+      ]
+    },
+    "declarations": {
+      "patterns": [
+        {
+          "match": "\\b(struct)\\s+([A-Za-z_][A-Za-z0-9_]*)",
+          "captures": {
+            "1": {
+              "name": "storage.type.struct.glsl"
+            },
+            "2": {
+              "name": "entity.name.type.struct.glsl"
+            }
+          }
+        },
+        {
+          "comment": "interface blocks: uniform Camera { ... }",
+          "match": "\\b(uniform|buffer|in|out|shaderRecordEXT)\\s+([A-Za-z_][A-Za-z0-9_]*)\\s*(?=\\{|$)",
+          "captures": {
+            "1": {
+              "name": "storage.modifier.glsl"
+            },
+            "2": {
+              "name": "entity.name.type.block.glsl"
+            }
+          }
+        }
+      ]
+    },
+    "keywords": {
+      "patterns": [
+        {
+          "match": "\\b(?:if|else|for|while|do|switch|case|default|break|continue|return|discard|demote|terminateInvocation|ignoreIntersectionEXT|terminateRayEXT)\\b",
+          "name": "keyword.control.glsl"
+        },
+        {
+          "match": "\\b(?:const|uniform|attribute|varying|in|out|inout|centroid|flat|smooth|noperspective|coherent|volatile|restrict|readonly|writeonly|invariant|precise|precision|highp|mediump|lowp|subroutine|rayPayload(?:In)?EXT|hitAttributeEXT|callableData(?:In)?EXT|shaderRecordEXT|taskPayloadSharedEXT|perprimitiveEXT|pervertexEXT)\\b",
+          "name": "storage.modifier.glsl"
+        },
+        {
+          "comment": "also used as plain names in older GLSL",
+          "match": "\\b(?:buffer|shared|sample|patch)(?=\\s+[A-Za-z_{])",
+          "name": "storage.modifier.glsl"
+        },
+        {
+          "match": "\\bstruct\\b",
+          "name": "storage.type.struct.glsl"
+        }
+      ]
+    },
+    "constants": {
+      "patterns": [
+        {
+          "match": "\\b(?:true|false)\\b",
+          "name": "constant.language.glsl"
+        },
+        {
+          "match": "\\bgl_Max[A-Za-z0-9]+\\b",
+          "name": "constant.language.glsl"
+        },
+        {
+          "match": "\\b__(?:LINE|FILE|VERSION)__\\b",
+          "name": "constant.language.glsl"
+        }
+      ]
+    },
+    "builtin-functions": {
+      "comment": "before types: texture2D() is a call in GLSL ES 1.00 and a type in Vulkan GLSL",
+      "match": "\\b(?:radians|degrees|a?(?:sin|cos|tan)h?|pow|exp2?|log2?|sqrt|inversesqrt|abs|sign|floor|trunc|round|roundEven|ceil|fract|mod|modf|min|max|clamp|mix|step|smoothstep|isnan|isinf|floatBitsTo(?:Int|Uint)|u?intBitsToFloat|fma|frexp|ldexp|(?:un)?pack(?:Unorm|Snorm)(?:2x16|4x8)|(?:un)?packHalf2x16|(?:un)?packDouble2x32|length|distance|dot|cross|normalize|ftransform|faceforward|reflect|refract|matrixCompMult|outerProduct|transpose|determinant|inverse|lessThan(?:Equal)?|greaterThan(?:Equal)?|equal|notEqual|any|all|not|uaddCarry|usubBorrow|[ui]mulExtended|bitfield(?:Extract|Insert|Reverse)|bitCount|find[LM]SB|texture(?:Size|QueryLod|QueryLevels|Samples)?|texture(?:Proj)?(?:Lod|Grad)?(?:Offset)?|textureGather(?:Offsets?)?|texelFetch(?:Offset)?|(?:texture|shadow)(?:1D|2D|3D|Cube|2DRect)(?:Proj)?(?:Lod|Grad)?(?:EXT|ARB)?|atomicCounter\\w*|atomic(?:Add|Min|Max|And|Or|Xor|Exchange|CompSwap)|image(?:Size|Samples|Load|Store|Atomic\\w+)|dFd[xy](?:Fine|Coarse)?|fwidth(?:Fine|Coarse)?|interpolateAt(?:Centroid|Sample|Offset)|noise[1-4]|Emit(?:Stream)?Vertex|End(?:Stream)?Primitive|(?:memory|group|subgroup)?[bB]arrier|memoryBarrier\\w+|subpassLoad|subgroup[A-Z]\\w+|traceRayEXT|executeCallableEXT|reportIntersectionEXT|rayQuery\\w+EXT|nonuniformEXT|EmitMeshTasksEXT|SetMeshOutputsEXT)\\b(?=\\s*\\()",
+      "name": "support.function.builtin.glsl"
+    },
+    "types": {
+      "patterns": [
+        {
+          "match": "\\b(?:[iu]?(?:sampler|image|texture)(?:1D|2D|3D|Cube|2DRect|1DArray|2DArray|CubeArray|Buffer|2DMS|2DMSArray)|sampler(?:1D|2D|Cube|2DRect|1DArray|2DArray|CubeArray)Shadow|sampler(?:Shadow)?|samplerExternalOES|[iu]?subpassInput(?:MS)?|atomic_uint|accelerationStructureEXT|rayQueryEXT)\\b",
+          "name": "support.class.sampler.glsl"
+        },
+        {
+          "match": "\\b(?:void|bool|int|uint|float|double|[biud]?vec[234]|d?mat[234](?:x[234])?|u?int(?:8|16|32|64)_t|float(?:16|32|64)_t|[iuf](?:8|16|32|64)vec[234]|f(?:16|32|64)mat[234](?:x[234])?)\\b",
+          "name": "storage.type.glsl"
+        }
+      ]
+    },
+    "numbers": {
+      "patterns": [
+        {
+          "match": "\\b0[xX][0-9A-Fa-f]+(?:[uU]?[lLsS]|[uU])?\\b",
+          "name": "constant.numeric.hex.glsl"
+        },
+        {
+          "match": "(?:\\b[0-9]+\\.[0-9]*|(?<![A-Za-z0-9_])\\.[0-9]+)(?:[eE][+-]?[0-9]+)?(?:(?:lf|LF|hf|HF|[fF])\\b)?",
+          "name": "constant.numeric.float.glsl"
+        },
+        {
+          "match": "\\b[0-9]+(?:[eE][+-]?[0-9]+(?:lf|LF|hf|HF|[fF])?|lf|LF|hf|HF|[fF])\\b",
+          "name": "constant.numeric.float.glsl"
+        },
+        {
+          "match": "\\b[0-9]+(?:[uU]?[lLsS]|[uU])?\\b",
+          "name": "constant.numeric.glsl"
+        }
+      ]
+    },
+    "builtin-variables": {
+      "match": "\\bgl_[A-Za-z0-9_]+\\b",
+      "name": "variable.language.glsl"
+    },
+    "member-access": {
+      "patterns": [
+        {
+          "match": "(\\.)\\s*([A-Za-z_][A-Za-z0-9_]*)\\s*(?=\\()",
+          "captures": {
+            "1": {
+              "name": "punctuation.accessor.glsl"
+            },
+            "2": {
+              "name": "entity.name.function.glsl"
+            }
+          }
+        },
+        {
+          "match": "(\\.)\\s*([A-Za-z_][A-Za-z0-9_]*)\\b",
+          "captures": {
+            "1": {
+              "name": "punctuation.accessor.glsl"
+            },
+            "2": {
+              "name": "variable.other.property.glsl"
+            }
+          }
+        }
+      ]
+    },
+    "function-call": {
+      "match": "\\b([A-Za-z_][A-Za-z0-9_]*)\\s*(?=\\()",
+      "captures": {
+        "1": {
+          "name": "entity.name.function.glsl"
+        }
+      }
+    },
+    "user-types": {
+      "comment": "user struct in a declaration: Light sun; / Light make(...)",
+      "match": "\\b[A-Za-z_][A-Za-z0-9_]*(?=\\s+[A-Za-z_][A-Za-z0-9_]*\\s*[=;,()\\[])",
+      "name": "entity.name.type.glsl"
+    },
+    "screaming-constants": {
+      "match": "\\b[A-Z][A-Z0-9_]*[A-Z0-9]\\b",
+      "name": "constant.other.glsl"
+    },
+    "operators": {
+      "match": "<<=|>>=|\\+\\+|--|\\+=|-=|\\*=|/=|%=|&=|\\|=|\\^=|==|!=|>=|<=|<<|>>|&&|\\|\\||\\^\\^|[-+*/%<>=!~^&|?]",
+      "name": "keyword.operator.glsl"
+    },
+    "punctuation": {
+      "patterns": [
+        {
+          "match": "[()]",
+          "name": "punctuation.section.parens.glsl"
+        },
+        {
+          "match": "[\\[\\]]",
+          "name": "punctuation.section.brackets.glsl"
+        },
+        {
+          "match": "[{}]",
+          "name": "punctuation.section.braces.glsl"
+        },
+        {
+          "match": ",",
+          "name": "punctuation.separator.comma.glsl"
+        },
+        {
+          "match": "::?",
+          "name": "punctuation.separator.colon.glsl"
+        },
+        {
+          "match": ";",
+          "name": "punctuation.terminator.glsl"
+        },
+        {
+          "match": "\\.",
+          "name": "punctuation.accessor.glsl"
+        }
+      ]
+    },
+    "variables": {
+      "match": "\\b[A-Za-z_][A-Za-z0-9_]*\\b",
+      "name": "variable.other.glsl"
+    }
+  }
+}
